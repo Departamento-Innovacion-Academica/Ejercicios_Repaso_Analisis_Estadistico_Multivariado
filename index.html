@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ejercicios de Repaso - Análisis Multivariado</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [["\\(", "\\)"], ["$", "$"]],
+        displayMath: [["\\[", "\\]"]]
+      },
+      svg: { fontCache: "global" }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+  <style>
+    :root {
+      --primary: #56628d;
+      --accent: #FFCC29;
+      --primary-soft: rgba(86, 98, 141, 0.09);
+      --primary-soft-2: rgba(86, 98, 141, 0.15);
+      --accent-soft: rgba(255, 204, 41, 0.22);
+      --border: #cfd3dc;
+      --text: #2a2a2a;
+      --muted: #606575;
+      --white: #ffffff;
+      --shadow: rgba(86, 98, 141, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(86, 98, 141, 0.08), transparent 36%),
+        linear-gradient(180deg, #ffffff 0%, #f7f8fb 100%);
+      min-height: 100vh;
+    }
+
+    button,
+    input,
+    textarea {
+      font-family: inherit;
+    }
+
+    .app {
+      width: min(100%, 1220px);
+      margin: 0 auto;
+      padding: 42px 24px 54px;
+    }
+
+    .hero {
+      position: relative;
+      background: var(--white);
+      border: 2px solid var(--border);
+      border-left: 10px solid var(--primary);
+      border-radius: 10px;
+      box-shadow: 0 18px 40px var(--shadow);
+      padding: 30px 34px;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 170px;
+      height: 170px;
+      right: -70px;
+      top: -80px;
+      background: var(--accent);
+      opacity: 0.25;
+      border-radius: 50%;
+    }
+
+    .hero h1 {
+      margin: 0 0 12px;
+      color: var(--primary);
+      font-size: clamp(30px, 4vw, 46px);
+      line-height: 1.15;
+      font-weight: 700;
+    }
+
+    .hero p {
+      margin: 0;
+      font-size: clamp(17px, 2vw, 21px);
+      line-height: 1.55;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .progress-card {
+      margin-top: 26px;
+      background: var(--white);
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      box-shadow: 0 12px 28px rgba(86, 98, 141, 0.12);
+      padding: 22px 24px;
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .progress-label {
+      color: var(--primary);
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .progress-count {
+      color: var(--muted);
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 13px;
+      background: var(--primary-soft);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      width: 25%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      border-radius: 999px;
+      transition: width 0.32s ease;
+    }
+
+    .steps {
+      margin-top: 28px;
+    }
+
+    .step {
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .step.is-active {
+      display: block;
+    }
+
+    .exercise-card {
+      position: relative;
+      background: var(--white);
+      border: 2px solid var(--border);
+      border-top: 10px solid var(--primary);
+      border-radius: 10px;
+      box-shadow: 0 16px 38px var(--shadow);
+      padding: 34px;
+      overflow: visible;
+    }
+
+    .exercise-number {
+      position: absolute;
+      top: -43px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: var(--white);
+      display: grid;
+      place-items: center;
+      font-size: 30px;
+      font-weight: 700;
+      box-shadow: 0 13px 28px rgba(86, 98, 141, 0.28);
+    }
+
+    .exercise-title {
+      margin: 20px 0 18px;
+      color: var(--primary);
+      font-size: clamp(25px, 3vw, 34px);
+      line-height: 1.25;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .exercise-statement {
+      margin: 0 0 26px;
+      font-size: clamp(17px, 2vw, 22px);
+      line-height: 1.58;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .tf-grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    .tf-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 18px;
+      align-items: center;
+      background: #ffffff;
+      border: 2px solid var(--border);
+      border-left: 8px solid var(--primary);
+      border-radius: 8px;
+      padding: 18px 20px;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+    }
+
+    .tf-row:hover {
+      border-color: var(--primary);
+      box-shadow: 0 10px 22px rgba(86, 98, 141, 0.15);
+      transform: translateY(-2px);
+    }
+
+    .tf-text {
+      margin: 0;
+      font-size: 19px;
+      line-height: 1.45;
+      font-weight: 500;
+    }
+
+    .tf-options {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .pill-radio input,
+    .choice-option input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .pill-radio span {
+      min-width: 54px;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      padding: 10px 14px;
+      border: 2px solid var(--border);
+      border-radius: 999px;
+      color: var(--primary);
+      font-size: 17px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease, transform 0.22s ease;
+    }
+
+    .pill-radio input:checked + span {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--white);
+      transform: translateY(-1px);
+    }
+
+    .choices {
+      display: grid;
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .choice-option {
+      position: relative;
+      display: block;
+      cursor: pointer;
+    }
+
+    .choice-card {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 16px;
+      align-items: flex-start;
+      border: 2px solid var(--border);
+      border-left: 8px solid var(--primary);
+      border-radius: 8px;
+      padding: 18px 20px;
+      background: #ffffff;
+      transition: border-color 0.24s ease, background-color 0.24s ease, transform 0.24s ease, box-shadow 0.24s ease;
+    }
+
+    .choice-letter {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      font-size: 19px;
+      font-weight: 700;
+      flex: 0 0 auto;
+    }
+
+    .choice-text {
+      font-size: 19px;
+      line-height: 1.45;
+      font-weight: 500;
+    }
+
+    .choice-option:hover .choice-card {
+      border-color: var(--primary);
+      box-shadow: 0 10px 22px rgba(86, 98, 141, 0.15);
+      transform: translateY(-2px);
+    }
+
+    .choice-option input:checked + .choice-card {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      box-shadow: 0 12px 26px rgba(86, 98, 141, 0.16);
+    }
+
+    .choice-option input:checked + .choice-card .choice-letter {
+      background: var(--primary);
+      color: var(--white);
+    }
+
+    .data-table-wrap {
+      overflow-x: auto;
+      margin: 22px 0;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+    }
+
+    .data-table {
+      width: 100%;
+      min-width: 620px;
+      border-collapse: collapse;
+      background: #ffffff;
+    }
+
+    .data-table th,
+    .data-table td {
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px;
+      text-align: center;
+      font-size: 18px;
+    }
+
+    .data-table th {
+      background: var(--primary);
+      color: var(--white);
+      font-weight: 700;
+    }
+
+    .data-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .open-response {
+      width: 100%;
+      min-height: 108px;
+      resize: vertical;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      padding: 16px 18px;
+      color: var(--text);
+      font-size: 17px;
+      line-height: 1.5;
+      outline: none;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .open-response:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(86, 98, 141, 0.14);
+    }
+
+    .math-block {
+      margin: 22px 0;
+      padding: 18px 20px;
+      background: var(--primary-soft);
+      border: 2px solid var(--primary-soft-2);
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 22px;
+      text-align: center;
+    }
+
+    .answer-area {
+      display: grid;
+      gap: 18px;
+      margin-top: 24px;
+    }
+
+    .answer-field label {
+      display: block;
+      margin-bottom: 10px;
+      color: var(--primary);
+      font-size: 18px;
+      line-height: 1.4;
+      font-weight: 700;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 28px;
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 999px;
+      padding: 14px 24px;
+      font-size: 17px;
+      line-height: 1;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.24s ease, box-shadow 0.24s ease, opacity 0.24s ease, background-color 0.24s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(86, 98, 141, 0.22);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--white);
+    }
+
+    .btn-secondary {
+      background: var(--accent);
+      color: #1f2433;
+    }
+
+    .btn-ghost {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .feedback {
+      display: none;
+      margin-top: 24px;
+      border-radius: 8px;
+      padding: 18px 20px;
+      font-size: 18px;
+      line-height: 1.55;
+      font-weight: 500;
+      border: 2px solid;
+    }
+
+    .feedback.is-visible {
+      display: block;
+    }
+
+    .feedback.success {
+      color: #205c3f;
+      background: rgba(47, 143, 91, 0.1);
+      border-color: rgba(47, 143, 91, 0.45);
+    }
+
+    .feedback.error {
+      color: #7d2626;
+      background: rgba(184, 63, 63, 0.1);
+      border-color: rgba(184, 63, 63, 0.45);
+    }
+
+    .feedback.neutral {
+      color: var(--text);
+      background: var(--accent-soft);
+      border-color: rgba(255, 204, 41, 0.65);
+    }
+
+    .feedback strong {
+      color: var(--primary);
+    }
+
+    .feedback ul {
+      margin: 12px 0 0;
+      padding-left: 24px;
+    }
+
+    .final-card {
+      display: none;
+      background: var(--white);
+      border: 2px solid var(--border);
+      border-top: 10px solid var(--primary);
+      border-radius: 10px;
+      box-shadow: 0 16px 38px var(--shadow);
+      padding: 38px 34px;
+      text-align: center;
+    }
+
+    .final-card.is-active {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .final-card h2 {
+      margin: 0 0 12px;
+      color: var(--primary);
+      font-size: clamp(28px, 3vw, 40px);
+      line-height: 1.2;
+    }
+
+    .final-card p {
+      margin: 0;
+      font-size: 20px;
+      line-height: 1.55;
+      font-weight: 500;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 760px) {
+      .app {
+        padding: 30px 16px 42px;
+      }
+
+      .hero,
+      .exercise-card,
+      .final-card {
+        padding: 26px 20px;
+      }
+
+      .exercise-number {
+        width: 70px;
+        height: 70px;
+        top: -36px;
+        font-size: 26px;
+      }
+
+      .tf-row {
+        grid-template-columns: 1fr;
+      }
+
+      .tf-options {
+        justify-content: flex-start;
+      }
+
+      .choice-card {
+        grid-template-columns: 1fr;
+      }
+
+      .actions {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .math-block {
+        font-size: 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="app">
+    <section class="hero">
+      <h1>Ejercicios de Repaso</h1>
+      <p>Responda cada ejercicio para avanzar en la secuencia. La información se conserva sin resumir el contenido del enunciado.</p>
+    </section>
+
+    <section class="progress-card" aria-label="Progreso de la actividad">
+      <div class="progress-top">
+        <span class="progress-label">Secuencia de ejercicios</span>
+        <span class="progress-count" id="progressCount">Ejercicio 1 de 4</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+    </section>
+
+    <section class="steps" id="steps">
+
+      <article class="step is-active" data-step="0">
+        <div class="exercise-card">
+          <div class="exercise-number">1</div>
+          <h2 class="exercise-title">Ejercicio 1</h2>
+
+          <p class="exercise-statement">
+            Indique si las siguientes afirmaciones son verdaderas (V) o falsas (F):
+          </p>
+
+          <div class="tf-grid" id="tfGrid">
+            <div class="tf-row">
+              <p class="tf-text">a) La matriz de covarianzas siempre es diagonal.</p>
+              <div class="tf-options">
+                <label class="pill-radio"><input type="radio" name="tf-0" value="V"><span>V</span></label>
+                <label class="pill-radio"><input type="radio" name="tf-0" value="F"><span>F</span></label>
+              </div>
+            </div>
+
+            <div class="tf-row">
+              <p class="tf-text">b) La media multivariada es un escalar.</p>
+              <div class="tf-options">
+                <label class="pill-radio"><input type="radio" name="tf-1" value="V"><span>V</span></label>
+                <label class="pill-radio"><input type="radio" name="tf-1" value="F"><span>F</span></label>
+              </div>
+            </div>
+
+            <div class="tf-row">
+              <p class="tf-text">c) La correlación mide dependencia lineal entre variables.</p>
+              <div class="tf-options">
+                <label class="pill-radio"><input type="radio" name="tf-2" value="V"><span>V</span></label>
+                <label class="pill-radio"><input type="radio" name="tf-2" value="F"><span>F</span></label>
+              </div>
+            </div>
+
+            <div class="tf-row">
+              <p class="tf-text">d) En datos multivariados, las variables siempre son independientes.</p>
+              <div class="tf-options">
+                <label class="pill-radio"><input type="radio" name="tf-3" value="V"><span>V</span></label>
+                <label class="pill-radio"><input type="radio" name="tf-3" value="F"><span>F</span></label>
+              </div>
+            </div>
+
+            <div class="tf-row">
+              <p class="tf-text">e) La varianza mide dispersión respecto a la media.</p>
+              <div class="tf-options">
+                <label class="pill-radio"><input type="radio" name="tf-4" value="V"><span>V</span></label>
+                <label class="pill-radio"><input type="radio" name="tf-4" value="F"><span>F</span></label>
+              </div>
+            </div>
+          </div>
+
+          <div class="feedback" id="feedback1"></div>
+
+          <div class="actions">
+            <button class="btn btn-ghost" type="button" disabled>Anterior</button>
+            <button class="btn btn-secondary" type="button" id="check1">Comprobar</button>
+            <button class="btn btn-primary" type="button" id="next1" disabled>Siguiente</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="step" data-step="1">
+        <div class="exercise-card">
+          <div class="exercise-number">2</div>
+          <h2 class="exercise-title">Ejercicio 2</h2>
+
+          <p class="exercise-statement">
+            Sea \(X=(X_1,X_2)'\) un vector aleatorio con distribución normal multivariada. ¿Cuál de las siguientes afirmaciones es correcta?
+          </p>
+
+          <div class="choices">
+            <label class="choice-option">
+              <input type="radio" name="mc" value="0">
+              <span class="choice-card">
+                <span class="choice-letter">A</span>
+                <span class="choice-text">Sí \(\rho=0\), entonces las variables no tienen ninguna relación.</span>
+              </span>
+            </label>
+
+            <label class="choice-option">
+              <input type="radio" name="mc" value="1">
+              <span class="choice-card">
+                <span class="choice-letter">B</span>
+                <span class="choice-text">Las curvas de nivel de la distribución normal multivariada son cuadrados.</span>
+              </span>
+            </label>
+
+            <label class="choice-option">
+              <input type="radio" name="mc" value="2">
+              <span class="choice-card">
+                <span class="choice-letter">C</span>
+                <span class="choice-text">La matriz de covarianza determina la forma y orientación de la distribución.</span>
+              </span>
+            </label>
+
+            <label class="choice-option">
+              <input type="radio" name="mc" value="3">
+              <span class="choice-card">
+                <span class="choice-letter">D</span>
+                <span class="choice-text">La media multivariada es una matriz cuadrada.</span>
+              </span>
+            </label>
+          </div>
+
+          <div class="feedback" id="feedback2"></div>
+
+          <div class="actions">
+            <button class="btn btn-ghost" type="button" id="prev2">Anterior</button>
+            <button class="btn btn-secondary" type="button" id="check2">Comprobar</button>
+            <button class="btn btn-primary" type="button" id="next2" disabled>Siguiente</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="step" data-step="2">
+        <div class="exercise-card">
+          <div class="exercise-number">3</div>
+          <h2 class="exercise-title">Ejercicio 3</h2>
+
+          <p class="exercise-statement">
+            Un grupo de investigadores en salud pública analiza tres factores asociados al riesgo cardiovascular: Presión: Presión arterial sistólica (mmHg), Colesterol: Colesterol total (mg/dL) e IMC: Índice de masa corporal (IMC). Se registra información de 6 individuos:
+          </p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Indiv.</th>
+                  <th>Presión</th>
+                  <th>Colesterol</th>
+                  <th>IMC</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>1</td><td>120</td><td>190</td><td>22</td></tr>
+                <tr><td>2</td><td>130</td><td>210</td><td>25</td></tr>
+                <tr><td>3</td><td>125</td><td>200</td><td>24</td></tr>
+                <tr><td>4</td><td>140</td><td>230</td><td>28</td></tr>
+                <tr><td>5</td><td>135</td><td>220</td><td>27</td></tr>
+                <tr><td>6</td><td>118</td><td>185</td><td>21</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p class="exercise-statement">
+            a) Determine la dimensión de la matriz \(X\) y especifíquela.
+          </p>
+
+          <p class="exercise-statement">
+            b) Calcule el vector de medias \(\overline{X}\) y la matriz de covarianzas \(S\) e interprete los resultados.
+          </p>
+
+          <div class="answer-area">
+            <div class="answer-field">
+              <label for="open3a">Respuesta a):</label>
+              <textarea id="open3a" class="open-response" placeholder="Escriba la dimensión de la matriz X y especifíquela."></textarea>
+            </div>
+
+            <div class="answer-field">
+              <label for="open3b">Respuesta b):</label>
+              <textarea id="open3b" class="open-response" placeholder="Escriba el vector de medias, la matriz de covarianzas S y la interpretación."></textarea>
+            </div>
+          </div>
+
+          <div class="feedback neutral" id="feedback3"></div>
+
+          <div class="actions">
+            <button class="btn btn-ghost" type="button" id="prev3">Anterior</button>
+            <button class="btn btn-secondary" type="button" id="check3">Guardar respuesta</button>
+            <button class="btn btn-primary" type="button" id="next3" disabled>Siguiente</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="step" data-step="3">
+        <div class="exercise-card">
+          <div class="exercise-number">4</div>
+          <h2 class="exercise-title">Ejercicio 4</h2>
+
+          <p class="exercise-statement">
+            Sea \(X=(X_1,X_2)'\) un vector aleatorio con distribución normal multivariada \(X\sim N(\mu,\Sigma)\), donde,
+          </p>
+
+          <p class="exercise-statement">
+            a) ¿Las variables son independientes? Justifique.
+          </p>
+
+          <p class="exercise-statement">
+            b) Describa la forma de las curvas de nivel.
+          </p>
+
+          <p class="exercise-statement">
+            c) ¿Qué ocurre si \(\rho=0\)?
+          </p>
+
+          <div class="answer-area">
+            <div class="answer-field">
+              <label for="open4a">Respuesta a):</label>
+              <textarea id="open4a" class="open-response" placeholder="Escriba su respuesta."></textarea>
+            </div>
+
+            <div class="answer-field">
+              <label for="open4b">Respuesta b):</label>
+              <textarea id="open4b" class="open-response" placeholder="Describa la forma de las curvas de nivel."></textarea>
+            </div>
+
+            <div class="answer-field">
+              <label for="open4c">Respuesta c):</label>
+              <textarea id="open4c" class="open-response" placeholder="Explique qué ocurre si ρ=0."></textarea>
+            </div>
+          </div>
+
+          <div class="feedback neutral" id="feedback4"></div>
+
+          <div class="actions">
+            <button class="btn btn-ghost" type="button" id="prev4">Anterior</button>
+            <button class="btn btn-secondary" type="button" id="check4">Guardar respuesta</button>
+            <button class="btn btn-primary" type="button" id="finish" disabled>Finalizar</button>
+          </div>
+        </div>
+      </article>
+
+    </section>
+
+    <section class="final-card" id="finalCard">
+      <h2>Actividad finalizada</h2>
+      <p>Ha completado la secuencia de ejercicios de repaso.</p>
+      <div class="actions" style="justify-content:center;">
+        <button class="btn btn-primary" type="button" id="restart">Reiniciar actividad</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const steps = Array.from(document.querySelectorAll(".step"));
+    const progressBar = document.getElementById("progressBar");
+    const progressCount = document.getElementById("progressCount");
+    const finalCard = document.getElementById("finalCard");
+    let currentStep = 0;
+
+    function updateMath() {
+      if (window.MathJax && window.MathJax.typesetPromise) {
+        window.MathJax.typesetPromise();
+      }
+    }
+
+    function showStep(index) {
+      currentStep = index;
+      steps.forEach((step, i) => {
+        step.classList.toggle("is-active", i === index);
+      });
+      finalCard.classList.remove("is-active");
+      progressCount.textContent = `Ejercicio ${index + 1} de 4`;
+      progressBar.style.width = `${((index + 1) / 4) * 100}%`;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      updateMath();
+    }
+
+    function showFeedback(element, type, html) {
+      element.className = `feedback is-visible ${type}`;
+      element.innerHTML = html;
+      updateMath();
+    }
+
+    function selectedRadioValue(name) {
+      const selected = document.querySelector(`input[name="${name}"]:checked`);
+      return selected ? selected.value : null;
+    }
+
+    function hasText(id, minLength = 3) {
+      return document.getElementById(id).value.trim().length >= minLength;
+    }
+
+    document.getElementById("check1").addEventListener("click", () => {
+      const correct = ["F", "F", "V", "F", "V"];
+      const selected = correct.map((_, index) => selectedRadioValue(`tf-${index}`));
+      const feedback = document.getElementById("feedback1");
+      const hasAllAnswers = selected.every(Boolean);
+
+      if (!hasAllAnswers) {
+        showFeedback(
+          feedback,
+          "error",
+          "<strong>Revise la actividad:</strong> debe marcar verdadero o falso en todos los literales."
+        );
+        return;
+      }
+
+      const isCorrect = selected.every((answer, index) => answer === correct[index]);
+
+      if (isCorrect) {
+        showFeedback(
+          feedback,
+          "success",
+          "<strong>Respuesta correcta.</strong><br>Respuestas: a) F &nbsp;&nbsp; b) F &nbsp;&nbsp; c) V &nbsp;&nbsp; d) F &nbsp;&nbsp; e) V."
+        );
+        document.getElementById("next1").disabled = false;
+      } else {
+        showFeedback(
+          feedback,
+          "error",
+          "<strong>Respuesta incorrecta.</strong><br>Respuestas esperadas: a) F &nbsp;&nbsp; b) F &nbsp;&nbsp; c) V &nbsp;&nbsp; d) F &nbsp;&nbsp; e) V."
+        );
+        document.getElementById("next1").disabled = false;
+      }
+    });
+
+    document.getElementById("next1").addEventListener("click", () => showStep(1));
+
+    document.getElementById("prev2").addEventListener("click", () => showStep(0));
+    document.getElementById("check2").addEventListener("click", () => {
+      const answer = selectedRadioValue("mc");
+      const feedback = document.getElementById("feedback2");
+
+      if (answer === null) {
+        showFeedback(feedback, "error", "<strong>Seleccione una opción.</strong>");
+        return;
+      }
+
+      if (Number(answer) === 2) {
+        showFeedback(
+          feedback,
+          "success",
+          "<strong>Respuesta correcta: C.</strong><br>La matriz de covarianza determina la forma y orientación de la distribución."
+        );
+        document.getElementById("next2").disabled = false;
+      } else {
+        showFeedback(
+          feedback,
+          "error",
+          "<strong>Respuesta incorrecta.</strong><br>Respuesta correcta: C. La matriz de covarianza determina la forma y orientación de la distribución."
+        );
+        document.getElementById("next2").disabled = false;
+      }
+    });
+    document.getElementById("next2").addEventListener("click", () => showStep(2));
+
+    document.getElementById("prev3").addEventListener("click", () => showStep(1));
+    document.getElementById("check3").addEventListener("click", () => {
+      const feedback = document.getElementById("feedback3");
+
+      if (!hasText("open3a", 8) || !hasText("open3b", 8)) {
+        showFeedback(
+          feedback,
+          "error",
+          "<strong>Complete las respuestas:</strong> debe responder los literales a) y b) para avanzar."
+        );
+        return;
+      }
+
+      showFeedback(
+        feedback,
+        "neutral",
+        `
+        <strong>Respuesta guardada.</strong>
+        <div class="math-block">
+          \\[
+          X =
+          \\begin{pmatrix}
+          120 & 190 & 22 \\\\
+          130 & 210 & 25 \\\\
+          125 & 200 & 24 \\\\
+          140 & 230 & 28 \\\\
+          135 & 220 & 27 \\\\
+          118 & 185 & 21
+          \\end{pmatrix},
+          \\quad
+          \\dim(X)=6\\times 3
+          \\]
+        </div>
+        <div class="math-block">
+          \\[
+          \\overline{X} =
+          \\begin{pmatrix}
+          128 \\\\
+          205.83 \\\\
+          24.5
+          \\end{pmatrix}
+          \\]
+        </div>
+        <div class="math-block">
+          \\[
+          S =
+          \\begin{pmatrix}
+          74 & 150 & 23.4 \\\\
+          150 & 304.17 & 47.5 \\\\
+          23.4 & 47.5 & 7.5
+          \\end{pmatrix}
+          \\]
+        </div>
+        <p>
+          Interpretación: los valores positivos fuera de la diagonal indican asociación positiva entre las variables registradas; la diagonal contiene las varianzas de Presión, Colesterol e IMC.
+        </p>
+        `
+      );
+      document.getElementById("next3").disabled = false;
+    });
+    document.getElementById("next3").addEventListener("click", () => showStep(3));
+
+    document.getElementById("prev4").addEventListener("click", () => showStep(2));
+    document.getElementById("check4").addEventListener("click", () => {
+      const feedback = document.getElementById("feedback4");
+
+      if (!hasText("open4a", 8) || !hasText("open4b", 8) || !hasText("open4c", 8)) {
+        showFeedback(
+          feedback,
+          "error",
+          "<strong>Complete las respuestas:</strong> debe responder los literales a), b) y c) para finalizar."
+        );
+        return;
+      }
+
+      showFeedback(
+        feedback,
+        "neutral",
+        `
+        <strong>Respuesta guardada.</strong>
+        <ul>
+          <li>Para una distribución normal multivariada, la independencia entre \(X_1\) y \(X_2\) se analiza a partir de la matriz de covarianzas o del coeficiente de correlación \(\rho\).</li>
+          <li>Las curvas de nivel de una distribución normal multivariada bivariante tienen forma elíptica.</li>
+          <li>Si \(\rho=0\), en el caso normal bivariado las variables son independientes y las curvas de nivel quedan alineadas con los ejes principales.</li>
+        </ul>
+        `
+      );
+      document.getElementById("finish").disabled = false;
+    });
+
+    document.getElementById("finish").addEventListener("click", () => {
+      steps.forEach((step) => step.classList.remove("is-active"));
+      finalCard.classList.add("is-active");
+      progressCount.textContent = "Actividad completada";
+      progressBar.style.width = "100%";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    document.getElementById("restart").addEventListener("click", () => {
+      document.querySelectorAll("input[type='radio']").forEach((input) => input.checked = false);
+      document.querySelectorAll("textarea").forEach((textarea) => textarea.value = "");
+      document.querySelectorAll(".feedback").forEach((feedback) => {
+        feedback.className = "feedback";
+        feedback.innerHTML = "";
+      });
+      ["next1", "next2", "next3", "finish"].forEach((id) => {
+        document.getElementById(id).disabled = true;
+      });
+      showStep(0);
+    });
+
+    updateMath();
+  </script>
+</body>
+</html>
