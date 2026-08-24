@@ -1,1051 +1,4243 @@
 <!DOCTYPE html>
 <html lang="es">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ejercicios de Repaso - Análisis Multivariado</title>
 
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>
+    Ejercicios de repaso | Análisis Multivariado
+  </title>
+
+  <!-- FUENTE POPPINS -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+
+
+  <!-- MATHJAX -->
   <script>
     window.MathJax = {
+
       tex: {
-        inlineMath: [["\\(", "\\)"], ["$", "$"]],
-        displayMath: [["\\[", "\\]"]]
-      },
-      svg: { fontCache: "global" }
+
+        inlineMath: [
+          ['\\(', '\\)']
+        ],
+
+        displayMath: [
+          ['\\[', '\\]']
+        ]
+
+      }
+
     };
   </script>
-  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+  </script>
+
+
 
   <style>
-    :root {
-      --primary: #56628d;
-      --accent: #FFCC29;
-      --primary-soft: rgba(86, 98, 141, 0.09);
-      --primary-soft-2: rgba(86, 98, 141, 0.15);
-      --accent-soft: rgba(255, 204, 41, 0.22);
-      --border: #cfd3dc;
-      --text: #2a2a2a;
-      --muted: #606575;
-      --white: #ffffff;
-      --shadow: rgba(86, 98, 141, 0.18);
-    }
+    /* =========================================
+       CONFIGURACIÓN GENERAL
+    ========================================== */
 
     * {
       box-sizing: border-box;
     }
 
-    body {
-      margin: 0;
-      font-family: "Poppins", sans-serif;
-      color: var(--text);
-      background:
-        radial-gradient(circle at top left, rgba(86, 98, 141, 0.08), transparent 36%),
-        linear-gradient(180deg, #ffffff 0%, #f7f8fb 100%);
-      min-height: 100vh;
+
+    :root {
+
+      --principal: #031451;
+      --secundario: #56628D;
+
+      --principal-claro: #eef0f7;
+      --secundario-claro: #f3f4f8;
+
+      --texto: #24283a;
+      --texto-secundario: #60677d;
+
+      --fondo: #f5f6fa;
+      --blanco: #ffffff;
+
+      --borde: #dfe2ea;
+
+      --verde: #198754;
+      --verde-claro: #e8f6ee;
+
+      --rojo: #c62828;
+      --rojo-claro: #fdecec;
+
+      --amarillo: #dca800;
+      --amarillo-claro: #fff8d8;
+
+      --sombra:
+        0 12px 35px rgba(3, 20, 81, .10);
+
     }
+
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+
+    body {
+
+      margin: 0;
+
+      font-family:
+        "Poppins";
+
+      background:
+        var(--fondo);
+
+      color:
+        var(--texto);
+
+      line-height: 1.65;
+
+    }
+
 
     button,
     input,
+    select,
     textarea {
-      font-family: inherit;
+
+      font-family:
+        "Poppins";
+
     }
 
-    .app {
-      width: min(100%, 1220px);
-      margin: 0 auto;
-      padding: 42px 24px 54px;
-    }
 
-    .hero {
+
+    /* =========================================
+       ENCABEZADO
+    ========================================== */
+
+    .encabezado {
+
       position: relative;
-      background: var(--white);
-      border: 2px solid var(--border);
-      border-left: 10px solid var(--primary);
-      border-radius: 10px;
-      box-shadow: 0 18px 40px var(--shadow);
-      padding: 30px 34px;
+
       overflow: hidden;
+
+      padding:
+        60px 25px 80px;
+
+      color: white;
+
+      background:
+        linear-gradient(135deg,
+          #031451 0%,
+          #56628D 100%);
+
     }
 
-    .hero::after {
+
+    .encabezado::before {
+
       content: "";
+
       position: absolute;
-      width: 170px;
-      height: 170px;
-      right: -70px;
-      top: -80px;
-      background: var(--accent);
-      opacity: 0.25;
+
+      width: 320px;
+      height: 320px;
+
+      top: -190px;
+      right: -80px;
+
       border-radius: 50%;
+
+      background:
+        rgba(255, 255, 255, .07);
+
     }
 
-    .hero h1 {
-      margin: 0 0 12px;
-      color: var(--primary);
-      font-size: clamp(30px, 4vw, 46px);
-      line-height: 1.15;
-      font-weight: 700;
+
+    .encabezado::after {
+
+      content: "";
+
+      position: absolute;
+
+      width: 230px;
+      height: 230px;
+
+      bottom: -165px;
+      left: -70px;
+
+      border-radius: 50%;
+
+      background:
+        rgba(255, 255, 255, .05);
+
     }
 
-    .hero p {
-      margin: 0;
-      font-size: clamp(17px, 2vw, 21px);
-      line-height: 1.55;
-      color: var(--text);
-      font-weight: 500;
+
+    .encabezado-contenido {
+
+      position: relative;
+
+      z-index: 2;
+
+      width:
+        min(1050px,
+          100%);
+
+      margin: auto;
+
     }
 
-    .progress-card {
-      margin-top: 26px;
-      background: var(--white);
-      border: 2px solid var(--border);
-      border-radius: 10px;
-      box-shadow: 0 12px 28px rgba(86, 98, 141, 0.12);
-      padding: 22px 24px;
-    }
 
-    .progress-top {
-      display: flex;
-      justify-content: space-between;
-      gap: 18px;
-      align-items: center;
+    .etiqueta {
+
+      display: inline-block;
+
       margin-bottom: 14px;
-    }
 
-    .progress-label {
-      color: var(--primary);
-      font-size: 18px;
-      font-weight: 700;
-    }
+      padding:
+        6px 14px;
 
-    .progress-count {
-      color: var(--muted);
-      font-size: 16px;
-      font-weight: 600;
-    }
+      border:
+        1px solid rgba(255, 255, 255, .25);
 
-    .progress-track {
-      width: 100%;
-      height: 13px;
-      background: var(--primary-soft);
       border-radius: 999px;
-      overflow: hidden;
-    }
 
-    .progress-bar {
-      width: 25%;
-      height: 100%;
-      background: linear-gradient(90deg, var(--primary), var(--accent));
-      border-radius: 999px;
-      transition: width 0.32s ease;
-    }
+      background:
+        rgba(255, 255, 255, .12);
 
-    .steps {
-      margin-top: 28px;
-    }
+      font-size: .84rem;
 
-    .step {
-      display: none;
-      animation: fadeIn 0.3s ease;
-    }
-
-    .step.is-active {
-      display: block;
-    }
-
-    .exercise-card {
-      position: relative;
-      background: var(--white);
-      border: 2px solid var(--border);
-      border-top: 10px solid var(--primary);
-      border-radius: 10px;
-      box-shadow: 0 16px 38px var(--shadow);
-      padding: 34px;
-      overflow: visible;
-    }
-
-    .exercise-number {
-      position: absolute;
-      top: -43px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 84px;
-      height: 84px;
-      border-radius: 50%;
-      background: var(--primary);
-      color: var(--white);
-      display: grid;
-      place-items: center;
-      font-size: 30px;
       font-weight: 700;
-      box-shadow: 0 13px 28px rgba(86, 98, 141, 0.28);
+
+      letter-spacing: .7px;
+
+      text-transform: uppercase;
+
     }
 
-    .exercise-title {
-      margin: 20px 0 18px;
-      color: var(--primary);
-      font-size: clamp(25px, 3vw, 34px);
-      line-height: 1.25;
-      font-weight: 700;
-      text-align: center;
-    }
 
-    .exercise-statement {
-      margin: 0 0 26px;
-      font-size: clamp(17px, 2vw, 22px);
-      line-height: 1.58;
-      font-weight: 500;
-      color: var(--text);
-    }
+    .encabezado h1 {
 
-    .tf-grid {
-      display: grid;
-      gap: 14px;
-    }
+      max-width: 800px;
 
-    .tf-row {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 18px;
-      align-items: center;
-      background: #ffffff;
-      border: 2px solid var(--border);
-      border-left: 8px solid var(--primary);
-      border-radius: 8px;
-      padding: 18px 20px;
-      transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
-    }
-
-    .tf-row:hover {
-      border-color: var(--primary);
-      box-shadow: 0 10px 22px rgba(86, 98, 141, 0.15);
-      transform: translateY(-2px);
-    }
-
-    .tf-text {
       margin: 0;
-      font-size: 19px;
-      line-height: 1.45;
-      font-weight: 500;
+
+      font-size:
+        clamp(2rem,
+          5vw,
+          3.5rem);
+
+      line-height: 1.1;
+
+      font-weight: 800;
+
     }
 
-    .tf-options {
-      display: flex;
-      gap: 10px;
-      align-items: center;
+
+    .encabezado p {
+
+      max-width: 760px;
+
+      margin:
+        17px 0 0;
+
+      color:
+        rgba(255, 255, 255, .88);
+
+      font-size: 1.05rem;
+
     }
 
-    .pill-radio input,
-    .choice-option input {
-      position: absolute;
-      opacity: 0;
-      pointer-events: none;
-    }
 
-    .pill-radio span {
-      min-width: 54px;
-      display: inline-flex;
-      justify-content: center;
-      align-items: center;
-      padding: 10px 14px;
-      border: 2px solid var(--border);
-      border-radius: 999px;
-      color: var(--primary);
-      font-size: 17px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease, transform 0.22s ease;
-    }
 
-    .pill-radio input:checked + span {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: var(--white);
-      transform: translateY(-1px);
-    }
+    /* =========================================
+       CONTENEDOR PRINCIPAL
+    ========================================== */
 
-    .choices {
-      display: grid;
-      gap: 14px;
-      margin-top: 18px;
-    }
+    .contenedor {
 
-    .choice-option {
       position: relative;
-      display: block;
-      cursor: pointer;
+
+      z-index: 5;
+
+      width:
+        min(1050px,
+          calc(100% - 30px));
+
+      margin:
+        -35px auto 70px;
+
     }
 
-    .choice-card {
+
+
+    /* =========================================
+       PANEL DE PROGRESO
+    ========================================== */
+
+    .panel-progreso {
+
       display: grid;
-      grid-template-columns: auto 1fr;
-      gap: 16px;
-      align-items: flex-start;
-      border: 2px solid var(--border);
-      border-left: 8px solid var(--primary);
-      border-radius: 8px;
-      padding: 18px 20px;
-      background: #ffffff;
-      transition: border-color 0.24s ease, background-color 0.24s ease, transform 0.24s ease, box-shadow 0.24s ease;
+
+      grid-template-columns:
+        1fr auto;
+
+      align-items: center;
+
+      gap: 25px;
+
+      padding:
+        22px 25px;
+
+      margin-bottom: 28px;
+
+      background: white;
+
+      border-radius: 18px;
+
+      box-shadow:
+        var(--sombra);
+
     }
 
-    .choice-letter {
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      background: var(--primary-soft);
-      color: var(--primary);
-      display: grid;
-      place-items: center;
-      font-size: 19px;
-      font-weight: 700;
-      flex: 0 0 auto;
-    }
 
-    .choice-text {
-      font-size: 19px;
-      line-height: 1.45;
-      font-weight: 500;
-    }
+    .progreso-superior {
 
-    .choice-option:hover .choice-card {
-      border-color: var(--primary);
-      box-shadow: 0 10px 22px rgba(86, 98, 141, 0.15);
-      transform: translateY(-2px);
-    }
-
-    .choice-option input:checked + .choice-card {
-      background: var(--primary-soft);
-      border-color: var(--primary);
-      box-shadow: 0 12px 26px rgba(86, 98, 141, 0.16);
-    }
-
-    .choice-option input:checked + .choice-card .choice-letter {
-      background: var(--primary);
-      color: var(--white);
-    }
-
-    .data-table-wrap {
-      overflow-x: auto;
-      margin: 22px 0;
-      border: 2px solid var(--border);
-      border-radius: 8px;
-    }
-
-    .data-table {
-      width: 100%;
-      min-width: 620px;
-      border-collapse: collapse;
-      background: #ffffff;
-    }
-
-    .data-table th,
-    .data-table td {
-      border-bottom: 1px solid var(--border);
-      padding: 14px 16px;
-      text-align: center;
-      font-size: 18px;
-    }
-
-    .data-table th {
-      background: var(--primary);
-      color: var(--white);
-      font-weight: 700;
-    }
-
-    .data-table tr:last-child td {
-      border-bottom: 0;
-    }
-
-    .open-response {
-      width: 100%;
-      min-height: 108px;
-      resize: vertical;
-      border: 2px solid var(--border);
-      border-radius: 8px;
-      padding: 16px 18px;
-      color: var(--text);
-      font-size: 17px;
-      line-height: 1.5;
-      outline: none;
-      transition: border-color 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    .open-response:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 4px rgba(86, 98, 141, 0.14);
-    }
-
-    .math-block {
-      margin: 22px 0;
-      padding: 18px 20px;
-      background: var(--primary-soft);
-      border: 2px solid var(--primary-soft-2);
-      border-radius: 8px;
-      overflow-x: auto;
-      font-size: 22px;
-      text-align: center;
-    }
-
-    .answer-area {
-      display: grid;
-      gap: 18px;
-      margin-top: 24px;
-    }
-
-    .answer-field label {
-      display: block;
-      margin-bottom: 10px;
-      color: var(--primary);
-      font-size: 18px;
-      line-height: 1.4;
-      font-weight: 700;
-    }
-
-    .actions {
       display: flex;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-      margin-top: 28px;
+
+      justify-content:
+        space-between;
+
+      gap: 20px;
+
+      margin-bottom: 8px;
+
+      color:
+        var(--texto-secundario);
+
+      font-size: .9rem;
+
+      font-weight: 600;
+
     }
+
+
+    .barra {
+
+      width: 100%;
+
+      height: 10px;
+
+      overflow: hidden;
+
+      border-radius: 999px;
+
+      background: #e5e7ef;
+
+    }
+
+
+    .barra-interior {
+
+      width: 0%;
+
+      height: 100%;
+
+      border-radius: inherit;
+
+      background:
+        linear-gradient(90deg,
+          #031451,
+          #56628D);
+
+      transition:
+        width .5s ease;
+
+    }
+
+
+    .puntuacion-general {
+
+      min-width: 120px;
+
+      text-align: center;
+
+      color:
+        var(--principal);
+
+      font-weight: 700;
+
+    }
+
+
+    .puntuacion-general strong {
+
+      display: block;
+
+      font-size: 1.6rem;
+
+      line-height: 1.1;
+
+      font-weight: 800;
+
+    }
+
+
+
+    /* =========================================
+       EJERCICIOS
+    ========================================== */
+
+    .ejercicio {
+
+      display: none;
+
+      padding:
+        clamp(22px,
+          4vw,
+          38px);
+
+      background: white;
+
+      border-radius: 22px;
+
+      box-shadow:
+        var(--sombra);
+
+    }
+
+
+    .ejercicio.activo {
+
+      display: block;
+
+      animation:
+        entradaEjercicio .7s ease both;
+
+    }
+
+
+    @keyframes entradaEjercicio {
+
+      from {
+
+        opacity: 0;
+
+        transform:
+          translateX(70px);
+
+      }
+
+
+      to {
+
+        opacity: 1;
+
+        transform:
+          translateX(0);
+
+      }
+
+    }
+
+
+    .ejercicio.saliendo {
+
+      animation:
+        salidaEjercicio .4s ease both;
+
+    }
+
+
+    @keyframes salidaEjercicio {
+
+      from {
+
+        opacity: 1;
+
+        transform:
+          translateX(0);
+
+      }
+
+
+      to {
+
+        opacity: 0;
+
+        transform:
+          translateX(-70px);
+
+      }
+
+    }
+
+
+
+    /* =========================================
+       NÚMERO DEL EJERCICIO
+    ========================================== */
+
+    .numero {
+
+      display: inline-flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      padding:
+        7px 15px;
+
+      margin-bottom: 17px;
+
+      border-radius: 999px;
+
+      background:
+        var(--principal-claro);
+
+      color:
+        var(--principal);
+
+      font-size: .9rem;
+
+      font-weight: 700;
+
+    }
+
+
+    .ejercicio h2 {
+
+      margin:
+        0 0 13px;
+
+      color:
+        var(--principal);
+
+      font-size:
+        clamp(1.4rem,
+          3vw,
+          1.9rem);
+
+      font-weight: 700;
+
+    }
+
+
+    .instruccion {
+
+      margin-bottom: 25px;
+
+      color:
+        var(--texto-secundario);
+
+    }
+
+
+
+    /* =========================================
+       CONTEXTO
+    ========================================== */
+
+    .contexto {
+
+      margin:
+        25px 0;
+
+      padding: 23px;
+
+      background: #f8f9fc;
+
+      border-left:
+        5px solid var(--secundario);
+
+      border-radius: 15px;
+
+    }
+
+
+    .contexto h3 {
+
+      margin:
+        0 0 12px;
+
+      color:
+        var(--principal);
+
+      font-weight: 700;
+
+    }
+
+
+    .variables {
+
+      display: grid;
+
+      grid-template-columns:
+        repeat(3, 1fr);
+
+      gap: 10px;
+
+      margin:
+        20px 0;
+
+    }
+
+
+    .variable {
+
+      padding: 13px;
+
+      background:
+        var(--secundario-claro);
+
+      border-radius: 10px;
+
+      font-size: .9rem;
+
+    }
+
+
+    .variable strong {
+
+      display: block;
+
+      color:
+        var(--principal);
+
+      font-weight: 700;
+
+    }
+
+
+
+    /* =========================================
+       TABLA
+    ========================================== */
+
+    .tabla-contenedor {
+
+      width: 100%;
+
+      overflow-x: auto;
+
+      margin-top: 20px;
+
+      border-radius: 12px;
+
+      border:
+        1px solid #e4e6ed;
+
+    }
+
+
+    table {
+
+      width: 100%;
+
+      min-width: 580px;
+
+      border-collapse:
+        collapse;
+
+      background: white;
+
+    }
+
+
+    th {
+
+      padding: 13px;
+
+      background:
+        var(--principal);
+
+      color: white;
+
+      text-align: center;
+
+      font-weight: 600;
+
+    }
+
+
+    td {
+
+      padding: 12px;
+
+      text-align: center;
+
+      border-bottom:
+        1px solid #e9e9e9;
+
+    }
+
+
+    tbody tr {
+
+      transition:
+        background .2s ease;
+
+    }
+
+
+    tbody tr:hover {
+
+      background:
+        var(--principal-claro);
+
+    }
+
+
+
+    /* =========================================
+       VERDADERO / FALSO
+    ========================================== */
+
+    .vf-item {
+
+      margin-bottom: 15px;
+
+      padding: 18px;
+
+      border:
+        1px solid var(--borde);
+
+      border-radius: 14px;
+
+      transition:
+        all .25s ease;
+
+    }
+
+
+    .vf-item.correcto {
+
+      border-color:
+        rgba(25, 135, 84, .5);
+
+      background:
+        var(--verde-claro);
+
+    }
+
+
+    .vf-item.incorrecto {
+
+      border-color:
+        rgba(198, 40, 40, .45);
+
+      background:
+        var(--rojo-claro);
+
+    }
+
+
+    .vf-enunciado {
+
+      margin:
+        0 0 13px;
+
+      font-weight: 600;
+
+    }
+
+
+    .opciones-vf {
+
+      display: flex;
+
+      flex-wrap: wrap;
+
+      gap: 10px;
+
+    }
+
+
+    .opcion-vf {
+
+      position: relative;
+
+    }
+
+
+    .opcion-vf input {
+
+      position: absolute;
+
+      opacity: 0;
+
+    }
+
+
+    .opcion-vf span {
+
+      display: inline-flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      min-width: 120px;
+
+      padding:
+        9px 15px;
+
+      border:
+        2px solid var(--borde);
+
+      border-radius: 10px;
+
+      background: white;
+
+      cursor: pointer;
+
+      font-weight: 600;
+
+      transition:
+        all .2s ease;
+
+    }
+
+
+    .opcion-vf span:hover {
+
+      border-color:
+        var(--secundario);
+
+      background:
+        var(--secundario-claro);
+
+    }
+
+
+    .opcion-vf input:checked+span {
+
+      border-color:
+        var(--principal);
+
+      background:
+        var(--principal);
+
+      color: white;
+
+    }
+
+
+    .opcion-vf input:disabled+span {
+
+      cursor: default;
+
+    }
+
+
+
+    /* =========================================
+       OPCIÓN MÚLTIPLE
+    ========================================== */
+
+    .opciones {
+
+      display: grid;
+
+      gap: 12px;
+
+      margin-top: 20px;
+
+    }
+
+
+    .opcion {
+
+      position: relative;
+
+      display: block;
+
+      cursor: pointer;
+
+    }
+
+
+    .opcion input {
+
+      position: absolute;
+
+      opacity: 0;
+
+    }
+
+
+    .opcion-contenido {
+
+      display: flex;
+
+      align-items: flex-start;
+
+      gap: 14px;
+
+      padding:
+        16px 18px;
+
+      border:
+        2px solid var(--borde);
+
+      border-radius: 14px;
+
+      background: white;
+
+      transition:
+        all .22s ease;
+
+    }
+
+
+    .opcion-contenido:hover {
+
+      border-color:
+        var(--secundario);
+
+      background:
+        #fafbfe;
+
+      transform:
+        translateY(-1px);
+
+      box-shadow:
+        0 5px 15px rgba(3, 20, 81, .08);
+
+    }
+
+
+    .letra {
+
+      flex: 0 0 auto;
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      width: 32px;
+      height: 32px;
+
+      border-radius: 50%;
+
+      background: #eceef4;
+
+      color:
+        var(--principal);
+
+      font-weight: 800;
+
+      text-transform: uppercase;
+
+    }
+
+
+    .opcion input:checked+.opcion-contenido {
+
+      border-color:
+        var(--principal);
+
+      background:
+        var(--principal-claro);
+
+    }
+
+
+    .opcion input:checked+.opcion-contenido .letra {
+
+      background:
+        var(--principal);
+
+      color: white;
+
+    }
+
+
+    .opcion.correcta .opcion-contenido {
+
+      border-color:
+        var(--verde);
+
+      background:
+        var(--verde-claro);
+
+    }
+
+
+    .opcion.incorrecta .opcion-contenido {
+
+      border-color:
+        var(--rojo);
+
+      background:
+        var(--rojo-claro);
+
+    }
+
+
+
+    /* =========================================
+       FÓRMULAS
+    ========================================== */
+
+    .formula {
+
+      margin:
+        20px 0;
+
+      padding: 18px;
+
+      overflow-x: auto;
+
+      border-radius: 13px;
+
+      background:
+        #f4f5f9;
+
+      text-align: center;
+
+    }
+
+
+
+    /* =========================================
+       BOTONES
+    ========================================== */
+
+    .acciones {
+
+      display: flex;
+
+      align-items: center;
+
+      flex-wrap: wrap;
+
+      gap: 12px;
+
+      margin-top: 25px;
+
+    }
+
 
     .btn {
+
       border: 0;
-      border-radius: 999px;
-      padding: 14px 24px;
-      font-size: 17px;
-      line-height: 1;
-      font-weight: 700;
+
+      padding:
+        11px 21px;
+
+      border-radius: 11px;
+
       cursor: pointer;
-      transition: transform 0.24s ease, box-shadow 0.24s ease, opacity 0.24s ease, background-color 0.24s ease;
+
+      font-weight: 600;
+
+      transition:
+        all .2s ease;
+
     }
 
-    .btn:hover:not(:disabled) {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 22px rgba(86, 98, 141, 0.22);
+
+    .btn:hover {
+
+      transform:
+        translateY(-2px);
+
     }
 
-    .btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
+
+    .btn-principal {
+
+      background:
+        var(--principal);
+
+      color: white;
+
+      box-shadow:
+        0 7px 17px rgba(3, 20, 81, .20);
+
     }
 
-    .btn-primary {
-      background: var(--primary);
-      color: var(--white);
+
+    .btn-principal:hover {
+
+      background:
+        var(--secundario);
+
     }
 
-    .btn-secondary {
-      background: var(--accent);
-      color: #1f2433;
-    }
 
-    .btn-ghost {
-      background: var(--primary-soft);
-      color: var(--primary);
-    }
+    .btn-siguiente {
 
-    .feedback {
       display: none;
-      margin-top: 24px;
-      border-radius: 8px;
-      padding: 18px 20px;
-      font-size: 18px;
-      line-height: 1.55;
-      font-weight: 500;
-      border: 2px solid;
+
+      margin-left: auto;
+
+      background:
+        var(--secundario);
+
+      color: white;
+
     }
 
-    .feedback.is-visible {
-      display: block;
+
+    .btn-siguiente.visible {
+
+      display: inline-block;
+
+      animation:
+        aparecerBoton .4s ease both;
+
     }
 
-    .feedback.success {
-      color: #205c3f;
-      background: rgba(47, 143, 91, 0.1);
-      border-color: rgba(47, 143, 91, 0.45);
+
+    .btn-siguiente:hover {
+
+      background:
+        var(--principal);
+
     }
 
-    .feedback.error {
-      color: #7d2626;
-      background: rgba(184, 63, 63, 0.1);
-      border-color: rgba(184, 63, 63, 0.45);
-    }
 
-    .feedback.neutral {
-      color: var(--text);
-      background: var(--accent-soft);
-      border-color: rgba(255, 204, 41, 0.65);
-    }
+    @keyframes aparecerBoton {
 
-    .feedback strong {
-      color: var(--primary);
-    }
-
-    .feedback ul {
-      margin: 12px 0 0;
-      padding-left: 24px;
-    }
-
-    .final-card {
-      display: none;
-      background: var(--white);
-      border: 2px solid var(--border);
-      border-top: 10px solid var(--primary);
-      border-radius: 10px;
-      box-shadow: 0 16px 38px var(--shadow);
-      padding: 38px 34px;
-      text-align: center;
-    }
-
-    .final-card.is-active {
-      display: block;
-      animation: fadeIn 0.3s ease;
-    }
-
-    .final-card h2 {
-      margin: 0 0 12px;
-      color: var(--primary);
-      font-size: clamp(28px, 3vw, 40px);
-      line-height: 1.2;
-    }
-
-    .final-card p {
-      margin: 0;
-      font-size: 20px;
-      line-height: 1.55;
-      font-weight: 500;
-    }
-
-    @keyframes fadeIn {
       from {
+
         opacity: 0;
-        transform: translateY(12px);
+
+        transform:
+          translateY(10px);
+
       }
+
+
       to {
+
         opacity: 1;
-        transform: translateY(0);
+
+        transform:
+          translateY(0);
+
       }
+
     }
 
-    @media (max-width: 760px) {
-      .app {
-        padding: 30px 16px 42px;
+
+
+    /* =========================================
+       RESULTADOS DEL EJERCICIO
+    ========================================== */
+
+    .resultado {
+
+      display: none;
+
+      margin-top: 22px;
+
+      padding:
+        16px 18px;
+
+      border-radius: 13px;
+
+      font-weight: 600;
+
+    }
+
+
+    .resultado.visible {
+
+      display: block;
+
+      animation:
+        aparecer .4s ease both;
+
+    }
+
+
+    .resultado.bien {
+
+      color: #146c43;
+
+      background:
+        var(--verde-claro);
+
+      border-left:
+        4px solid var(--verde);
+
+    }
+
+
+    .resultado.mal {
+
+      color: #9c2424;
+
+      background:
+        var(--rojo-claro);
+
+      border-left:
+        4px solid var(--rojo);
+
+    }
+
+
+    .resultado.pendiente {
+
+      color: #725b00;
+
+      background:
+        var(--amarillo-claro);
+
+      border-left:
+        4px solid var(--amarillo);
+
+    }
+
+
+
+    /* =========================================
+       REALIMENTACIÓN
+    ========================================== */
+
+    .realimentacion {
+
+      display: none;
+
+      margin-top: 20px;
+
+      padding: 22px;
+
+      border-radius: 15px;
+
+      background:
+        #f6f7fa;
+
+      border-left:
+        5px solid var(--secundario);
+
+    }
+
+
+    .realimentacion.visible {
+
+      display: block;
+
+      animation:
+        aparecer .45s ease both;
+
+    }
+
+
+    .realimentacion h3 {
+
+      margin:
+        0 0 15px;
+
+      color:
+        var(--principal);
+
+      font-weight: 700;
+
+    }
+
+
+    .feedback-item {
+
+      margin-top: 15px;
+
+      padding-top: 15px;
+
+      border-top:
+        1px solid #dedede;
+
+    }
+
+
+    .feedback-item:first-of-type {
+
+      margin-top: 0;
+
+      padding-top: 0;
+
+      border-top: 0;
+
+    }
+
+
+
+    @keyframes aparecer {
+
+      from {
+
+        opacity: 0;
+
+        transform:
+          translateY(10px);
+
       }
 
-      .hero,
-      .exercise-card,
-      .final-card {
-        padding: 26px 20px;
+
+      to {
+
+        opacity: 1;
+
+        transform:
+          translateY(0);
+
       }
 
-      .exercise-number {
-        width: 70px;
-        height: 70px;
-        top: -36px;
-        font-size: 26px;
+    }
+
+
+
+    /* =========================================
+       RESULTADO FINAL
+    ========================================== */
+
+    .resultado-final {
+
+      display: none;
+
+      max-width: 760px;
+
+      margin: auto;
+
+      padding:
+        clamp(30px,
+          6vw,
+          55px);
+
+      text-align: center;
+
+      background: white;
+
+      border-radius: 25px;
+
+      box-shadow:
+        var(--sombra);
+
+    }
+
+
+    .resultado-final.visible {
+
+      display: block;
+
+      animation:
+        entradaFinal .7s ease both;
+
+    }
+
+
+    @keyframes entradaFinal {
+
+      from {
+
+        opacity: 0;
+
+        transform:
+          translateY(40px) scale(.97);
+
       }
 
-      .tf-row {
-        grid-template-columns: 1fr;
+
+      to {
+
+        opacity: 1;
+
+        transform:
+          translateY(0) scale(1);
+
       }
 
-      .tf-options {
-        justify-content: flex-start;
+    }
+
+
+    .icono-resultado {
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      width: 95px;
+      height: 95px;
+
+      margin:
+        0 auto 23px;
+
+      border-radius: 50%;
+
+      background:
+        var(--principal-claro);
+
+      color:
+        var(--principal);
+
+      font-size: 2.5rem;
+
+      font-weight: 900;
+
+    }
+
+
+    .resultado-final h2 {
+
+      margin:
+        0 0 8px;
+
+      color:
+        var(--principal);
+
+      font-size:
+        clamp(2rem,
+          5vw,
+          2.8rem);
+
+      font-weight: 800;
+
+    }
+
+
+    .puntaje-final {
+
+      margin:
+        28px 0 4px;
+
+      color:
+        var(--principal);
+
+      font-size:
+        clamp(3.2rem,
+          9vw,
+          5rem);
+
+      line-height: 1;
+
+      font-weight: 900;
+
+    }
+
+
+    .porcentaje-final {
+
+      margin-bottom: 28px;
+
+      color:
+        var(--texto-secundario);
+
+      font-size: 1.15rem;
+
+      font-weight: 600;
+
+    }
+
+
+    .resumen-final {
+
+      display: grid;
+
+      grid-template-columns:
+        repeat(3, 1fr);
+
+      gap: 12px;
+
+      margin:
+        28px 0;
+
+    }
+
+
+    .resumen-dato {
+
+      padding:
+        18px 10px;
+
+      border-radius: 14px;
+
+      background:
+        #f5f6fa;
+
+      color:
+        var(--texto-secundario);
+
+    }
+
+
+    .resumen-dato strong {
+
+      display: block;
+
+      color:
+        var(--secundario);
+
+      font-size: 1.7rem;
+
+      font-weight: 800;
+
+    }
+
+
+    .mensaje-final {
+
+      max-width: 580px;
+
+      margin:
+        25px auto;
+
+      padding: 18px;
+
+      border-radius: 14px;
+
+      background:
+        var(--principal-claro);
+
+      color:
+        var(--principal);
+
+    }
+
+
+
+    /* =========================================
+       RESPONSIVE
+    ========================================== */
+
+    @media (max-width: 700px) {
+
+      .encabezado {
+
+        padding:
+          45px 20px 70px;
+
       }
 
-      .choice-card {
-        grid-template-columns: 1fr;
+
+      .panel-progreso {
+
+        grid-template-columns:
+          1fr;
+
       }
 
-      .actions {
-        flex-direction: column;
+
+      .puntuacion-general {
+
+        text-align: left;
+
       }
+
+
+      .variables {
+
+        grid-template-columns:
+          1fr;
+
+      }
+
+
+      .resumen-final {
+
+        grid-template-columns:
+          1fr;
+
+      }
+
+
+      .acciones {
+
+        flex-direction:
+          column;
+
+        align-items:
+          stretch;
+
+      }
+
 
       .btn {
+
         width: 100%;
+
       }
 
-      .math-block {
-        font-size: 18px;
+
+      .btn-siguiente {
+
+        margin-left: 0;
+
       }
+
     }
   </style>
+
 </head>
 
+
+
 <body>
-  <main class="app">
-    <section class="hero">
-   
-      <p>Responda cada ejercicio para avanzar en la secuencia. La información se conserva sin resumir el contenido del enunciado.</p>
-    </section>
 
-    <section class="progress-card" aria-label="Progreso de la actividad">
-      <div class="progress-top">
-        <span class="progress-label">Secuencia de ejercicios</span>
-        <span class="progress-count" id="progressCount">Ejercicio 1 de 4</span>
+
+  <header class="encabezado">
+
+    <div class="encabezado-contenido">
+
+
+
+
+      <h1>
+        Ejercicios de repaso
+      </h1>
+
+
+
+    </div>
+
+  </header>
+
+
+
+  <main class="contenedor">
+
+
+    <!-- PROGRESO -->
+
+    <section class="panel-progreso">
+
+      <div>
+
+        <div class="progreso-superior">
+
+          <span id="textoEjercicio">
+            Ejercicio 1 de 5
+          </span>
+
+          <span>
+            Progreso
+          </span>
+
+        </div>
+
+
+        <div class="barra">
+
+          <div class="barra-interior" id="barraProgreso"></div>
+
+        </div>
+
       </div>
-      <div class="progress-track">
-        <div class="progress-bar" id="progressBar"></div>
+
+
+      <div class="puntuacion-general">
+
+        <strong id="puntajeGeneral">
+          0 / 12
+        </strong>
+
+        correctas
+
       </div>
-    </section>
-
-    <section class="steps" id="steps">
-
-      <article class="step is-active" data-step="0">
-        <div class="exercise-card">
-          <div class="exercise-number">1</div>
-          <h2 class="exercise-title">Ejercicio 1</h2>
-
-          <p class="exercise-statement">
-            Indique si las siguientes afirmaciones son verdaderas (V) o falsas (F):
-          </p>
-
-          <div class="tf-grid" id="tfGrid">
-            <div class="tf-row">
-              <p class="tf-text">a) La matriz de covarianzas siempre es diagonal.</p>
-              <div class="tf-options">
-                <label class="pill-radio"><input type="radio" name="tf-0" value="V"><span>V</span></label>
-                <label class="pill-radio"><input type="radio" name="tf-0" value="F"><span>F</span></label>
-              </div>
-            </div>
-
-            <div class="tf-row">
-              <p class="tf-text">b) La media multivariada es un escalar.</p>
-              <div class="tf-options">
-                <label class="pill-radio"><input type="radio" name="tf-1" value="V"><span>V</span></label>
-                <label class="pill-radio"><input type="radio" name="tf-1" value="F"><span>F</span></label>
-              </div>
-            </div>
-
-            <div class="tf-row">
-              <p class="tf-text">c) La correlación mide dependencia lineal entre variables.</p>
-              <div class="tf-options">
-                <label class="pill-radio"><input type="radio" name="tf-2" value="V"><span>V</span></label>
-                <label class="pill-radio"><input type="radio" name="tf-2" value="F"><span>F</span></label>
-              </div>
-            </div>
-
-            <div class="tf-row">
-              <p class="tf-text">d) En datos multivariados, las variables siempre son independientes.</p>
-              <div class="tf-options">
-                <label class="pill-radio"><input type="radio" name="tf-3" value="V"><span>V</span></label>
-                <label class="pill-radio"><input type="radio" name="tf-3" value="F"><span>F</span></label>
-              </div>
-            </div>
-
-            <div class="tf-row">
-              <p class="tf-text">e) La varianza mide dispersión respecto a la media.</p>
-              <div class="tf-options">
-                <label class="pill-radio"><input type="radio" name="tf-4" value="V"><span>V</span></label>
-                <label class="pill-radio"><input type="radio" name="tf-4" value="F"><span>F</span></label>
-              </div>
-            </div>
-          </div>
-
-          <div class="feedback" id="feedback1"></div>
-
-          <div class="actions">
-            <button class="btn btn-ghost" type="button" disabled>Anterior</button>
-            <button class="btn btn-secondary" type="button" id="check1">Comprobar</button>
-            <button class="btn btn-primary" type="button" id="next1" disabled>Siguiente</button>
-          </div>
-        </div>
-      </article>
-
-      <article class="step" data-step="1">
-        <div class="exercise-card">
-          <div class="exercise-number">2</div>
-          <h2 class="exercise-title">Ejercicio 2</h2>
-
-          <p class="exercise-statement">
-            Sea \(X=(X_1,X_2)'\) un vector aleatorio con distribución normal multivariada. ¿Cuál de las siguientes afirmaciones es correcta?
-          </p>
-
-          <div class="choices">
-            <label class="choice-option">
-              <input type="radio" name="mc" value="0">
-              <span class="choice-card">
-                <span class="choice-letter">A</span>
-                <span class="choice-text">Sí \(\rho=0\), entonces las variables no tienen ninguna relación.</span>
-              </span>
-            </label>
-
-            <label class="choice-option">
-              <input type="radio" name="mc" value="1">
-              <span class="choice-card">
-                <span class="choice-letter">B</span>
-                <span class="choice-text">Las curvas de nivel de la distribución normal multivariada son cuadrados.</span>
-              </span>
-            </label>
-
-            <label class="choice-option">
-              <input type="radio" name="mc" value="2">
-              <span class="choice-card">
-                <span class="choice-letter">C</span>
-                <span class="choice-text">La matriz de covarianza determina la forma y orientación de la distribución.</span>
-              </span>
-            </label>
-
-            <label class="choice-option">
-              <input type="radio" name="mc" value="3">
-              <span class="choice-card">
-                <span class="choice-letter">D</span>
-                <span class="choice-text">La media multivariada es una matriz cuadrada.</span>
-              </span>
-            </label>
-          </div>
-
-          <div class="feedback" id="feedback2"></div>
-
-          <div class="actions">
-            <button class="btn btn-ghost" type="button" id="prev2">Anterior</button>
-            <button class="btn btn-secondary" type="button" id="check2">Comprobar</button>
-            <button class="btn btn-primary" type="button" id="next2" disabled>Siguiente</button>
-          </div>
-        </div>
-      </article>
-
-      <article class="step" data-step="2">
-        <div class="exercise-card">
-          <div class="exercise-number">3</div>
-          <h2 class="exercise-title">Ejercicio 3</h2>
-
-          <p class="exercise-statement">
-            Un grupo de investigadores en salud pública analiza tres factores asociados al riesgo cardiovascular: Presión: Presión arterial sistólica (mmHg), Colesterol: Colesterol total (mg/dL) e IMC: Índice de masa corporal (IMC). Se registra información de 6 individuos:
-          </p>
-
-          <div class="data-table-wrap">
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th>Indiv.</th>
-                  <th>Presión</th>
-                  <th>Colesterol</th>
-                  <th>IMC</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr><td>1</td><td>120</td><td>190</td><td>22</td></tr>
-                <tr><td>2</td><td>130</td><td>210</td><td>25</td></tr>
-                <tr><td>3</td><td>125</td><td>200</td><td>24</td></tr>
-                <tr><td>4</td><td>140</td><td>230</td><td>28</td></tr>
-                <tr><td>5</td><td>135</td><td>220</td><td>27</td></tr>
-                <tr><td>6</td><td>118</td><td>185</td><td>21</td></tr>
-              </tbody>
-            </table>
-          </div>
-
-          <p class="exercise-statement">
-            a) Determine la dimensión de la matriz \(X\) y especifíquela.
-          </p>
-
-          <p class="exercise-statement">
-            b) Calcule el vector de medias \(\overline{X}\) y la matriz de covarianzas \(S\) e interprete los resultados.
-          </p>
-
-          <div class="answer-area">
-            <div class="answer-field">
-              <label for="open3a">Respuesta a):</label>
-              <textarea id="open3a" class="open-response" placeholder="Escriba la dimensión de la matriz X y especifíquela."></textarea>
-            </div>
-
-            <div class="answer-field">
-              <label for="open3b">Respuesta b):</label>
-              <textarea id="open3b" class="open-response" placeholder="Escriba el vector de medias, la matriz de covarianzas S y la interpretación."></textarea>
-            </div>
-          </div>
-
-          <div class="feedback neutral" id="feedback3"></div>
-
-          <div class="actions">
-            <button class="btn btn-ghost" type="button" id="prev3">Anterior</button>
-            <button class="btn btn-secondary" type="button" id="check3">Guardar respuesta</button>
-            <button class="btn btn-primary" type="button" id="next3" disabled>Siguiente</button>
-          </div>
-        </div>
-      </article>
-
-      <article class="step" data-step="3">
-        <div class="exercise-card">
-          <div class="exercise-number">4</div>
-          <h2 class="exercise-title">Ejercicio 4</h2>
-
-          <p class="exercise-statement">
-            Sea \(X=(X_1,X_2)'\) un vector aleatorio con distribución normal multivariada \(X\sim N(\mu,\Sigma)\), donde,
-          </p>
-
-          <p class="exercise-statement">
-            a) ¿Las variables son independientes? Justifique.
-          </p>
-
-          <p class="exercise-statement">
-            b) Describa la forma de las curvas de nivel.
-          </p>
-
-          <p class="exercise-statement">
-            c) ¿Qué ocurre si \(\rho=0\)?
-          </p>
-
-          <div class="answer-area">
-            <div class="answer-field">
-              <label for="open4a">Respuesta a):</label>
-              <textarea id="open4a" class="open-response" placeholder="Escriba su respuesta."></textarea>
-            </div>
-
-            <div class="answer-field">
-              <label for="open4b">Respuesta b):</label>
-              <textarea id="open4b" class="open-response" placeholder="Describa la forma de las curvas de nivel."></textarea>
-            </div>
-
-            <div class="answer-field">
-              <label for="open4c">Respuesta c):</label>
-              <textarea id="open4c" class="open-response" placeholder="Explique qué ocurre si ρ=0."></textarea>
-            </div>
-          </div>
-
-          <div class="feedback neutral" id="feedback4"></div>
-
-          <div class="actions">
-            <button class="btn btn-ghost" type="button" id="prev4">Anterior</button>
-            <button class="btn btn-secondary" type="button" id="check4">Guardar respuesta</button>
-            <button class="btn btn-primary" type="button" id="finish" disabled>Finalizar</button>
-          </div>
-        </div>
-      </article>
 
     </section>
 
-    <section class="final-card" id="finalCard">
-      <h2>Actividad finalizada</h2>
-      <p>Ha completado la secuencia de ejercicios de repaso.</p>
-      <div class="actions" style="justify-content:center;">
-        <button class="btn btn-primary" type="button" id="restart">Reiniciar actividad</button>
+
+
+    <!-- =========================================
+       EJERCICIO 1
+  ========================================== -->
+
+    <section class="ejercicio activo" id="ejercicio1">
+
+      <span class="numero">
+        Ejercicio 1
+      </span>
+
+
+      <h2>
+        Verdadero o falso
+      </h2>
+
+
+      <p class="instruccion">
+        Para cada una de las siguientes afirmaciones,
+        seleccione <strong>V</strong> si es verdadera
+        o <strong>F</strong> si es falsa.
+      </p>
+
+
+
+      <div class="vf-item" data-answer="F">
+
+        <p class="vf-enunciado">
+          a) La matriz de covarianzas siempre es diagonal.
+        </p>
+
+        <div class="opciones-vf">
+
+          <label class="opcion-vf">
+
+            <input type="radio" name="e1a" value="V">
+
+            <span>
+              V · Verdadera
+            </span>
+
+          </label>
+
+
+          <label class="opcion-vf">
+
+            <input type="radio" name="e1a" value="F">
+
+            <span>
+              F · Falsa
+            </span>
+
+          </label>
+
+        </div>
+
       </div>
+
+
+
+      <div class="vf-item" data-answer="F">
+
+        <p class="vf-enunciado">
+          b) La media multivariada es un escalar.
+        </p>
+
+        <div class="opciones-vf">
+
+          <label class="opcion-vf">
+
+            <input type="radio" name="e1b" value="V">
+
+            <span>
+              V · Verdadera
+            </span>
+
+          </label>
+
+
+          <label class="opcion-vf">
+
+            <input type="radio" name="e1b" value="F">
+
+            <span>
+              F · Falsa
+            </span>
+
+          </label>
+
+        </div>
+
+      </div>
+
+
+
+      <div class="vf-item" data-answer="V">
+
+        <p class="vf-enunciado">
+          c) La correlación mide dependencia lineal entre variables.
+        </p>
+
+        <div class="opciones-vf">
+
+          <label class="opcion-vf">
+
+            <input type="radio" name="e1c" value="V">
+
+            <span>
+              V · Verdadera
+            </span>
+
+          </label>
+
+
+          <label class="opcion-vf">
+
+            <input type="radio" name="e1c" value="F">
+
+            <span>
+              F · Falsa
+            </span>
+
+          </label>
+
+        </div>
+
+      </div>
+
+
+
+      <div class="vf-item" data-answer="F">
+
+        <p class="vf-enunciado">
+          d) En datos multivariados, las variables siempre son independientes.
+        </p>
+
+        <div class="opciones-vf">
+
+          <label class="opcion-vf">
+
+            <input type="radio" name="e1d" value="V">
+
+            <span>
+              V · Verdadera
+            </span>
+
+          </label>
+
+
+          <label class="opcion-vf">
+
+            <input type="radio" name="e1d" value="F">
+
+            <span>
+              F · Falsa
+            </span>
+
+          </label>
+
+        </div>
+
+      </div>
+
+
+
+      <div class="vf-item" data-answer="V">
+
+        <p class="vf-enunciado">
+          e) La varianza mide dispersión respecto a la media.
+        </p>
+
+        <div class="opciones-vf">
+
+          <label class="opcion-vf">
+
+            <input type="radio" name="e1e" value="V">
+
+            <span>
+              V · Verdadera
+            </span>
+
+          </label>
+
+
+          <label class="opcion-vf">
+
+            <input type="radio" name="e1e" value="F">
+
+            <span>
+              F · Falsa
+            </span>
+
+          </label>
+
+        </div>
+
+      </div>
+
+
+
+      <div class="acciones">
+
+        <button class="btn btn-principal verificar-vf">
+          Verificar ejercicio
+        </button>
+
+
+        <button class="btn btn-siguiente">
+          Siguiente ejercicio →
+        </button>
+
+      </div>
+
+
+      <div class="resultado" aria-live="polite"></div>
+
+
+
+      <div class="realimentacion">
+
+        <h3>
+          Realimentación
+        </h3>
+
+
+        <div class="feedback-item">
+
+          <strong>a) Falsa.</strong>
+
+          En general, una matriz de covarianzas presenta en la diagonal principal las varianzas de cada variable y en
+          los elementos fuera de la diagonal principal las covarianzas entre pares de variables. Una matriz de
+          covarianzas no siempre es diagonal, solo se da para casos especiales, como por ejemplo, cuando las variables
+          están incorrelacionadas.
+
+        </div>
+
+
+        <div class="feedback-item">
+
+          <strong>b) Falsa.</strong>
+
+          La media multivariada es un vector de tamaño p, el cual relaciona el número de variables consideradas. Sería
+          un escalar si fuera un caso univariado.
+
+        </div>
+
+
+        <div class="feedback-item">
+
+          <strong>c) Verdadera.</strong>
+          La correlación es una medida que evalúa la relación lineal entre dos variables; en particular, la fuerza y la
+          dirección de esa relación lineal.
+
+        </div>
+
+
+        <div class="feedback-item">
+
+          <strong>d) Falsa.</strong>
+
+          Efectivamente la varianza evalúa la dispersión de los valores de una variable con respecto a su media y
+          corresponde al promedio del cuadrado de sus desviaciones.
+
+        </div>
+
+
+        <div class="feedback-item">
+
+          <strong>e) Verdadera.</strong>
+
+          La varianza evalúa la dispersión de los valores
+          de una variable con respecto a su media.
+
+        </div>
+
+      </div>
+
     </section>
+
+
+
+    <!-- =========================================
+       EJERCICIO 2
+  ========================================== -->
+
+    <section class="ejercicio" id="ejercicio2">
+
+      <span class="numero">
+        Ejercicio 2
+      </span>
+
+
+
+
+
+      <p>
+        Sea \(X=(X_1,X_2)' \) un vector aleatorio con distribución
+        normal multivariada.
+      </p>
+
+
+      <p class="instruccion">
+        ¿Cuál de las siguientes afirmaciones es correcta?
+      </p>
+
+
+
+      <div class="opciones opcion-multiple" data-answer="c">
+
+
+        <label class="opcion">
+
+          <input type="radio" name="e2" value="a">
+
+          <span class="opcion-contenido">
+
+            <span class="letra">
+              a
+            </span>
+
+            <span>
+              Si \(\rho=0\), entonces las variables no son independientes.
+            </span>
+
+          </span>
+
+        </label>
+
+
+
+        <label class="opcion">
+
+          <input type="radio" name="e2" value="b">
+
+          <span class="opcion-contenido">
+
+            <span class="letra">
+              b
+            </span>
+
+            <span>
+              Las curvas de nivel de la distribución normal multivariada son cuadrados.
+            </span>
+
+          </span>
+
+        </label>
+
+
+
+        <label class="opcion">
+
+          <input type="radio" name="e2" value="c">
+
+          <span class="opcion-contenido">
+
+            <span class="letra">
+              c
+            </span>
+
+            <span>
+              La matriz de covarianza determina la forma y orientación de la distribución.
+            </span>
+
+          </span>
+
+        </label>
+
+
+
+        <label class="opcion">
+
+          <input type="radio" name="e2" value="d">
+
+          <span class="opcion-contenido">
+
+            <span class="letra">
+              d
+            </span>
+
+            <span>
+              La media multivariada es una matriz cuadrada.
+            </span>
+
+          </span>
+
+        </label>
+
+      </div>
+
+
+
+      <div class="acciones">
+
+        <button class="btn btn-principal verificar-multiple">
+          Verificar ejercicio
+        </button>
+
+
+        <button class="btn btn-siguiente">
+          Siguiente ejercicio →
+        </button>
+
+      </div>
+
+
+      <div class="resultado" aria-live="polite"></div>
+
+
+
+      <div class="realimentacion">
+
+        <h3>
+          Realimentación
+        </h3>
+
+
+        <p>
+          <strong>
+            Respuesta correcta: c)
+          </strong>
+        </p>
+
+
+        <p>
+          En una distribución normal multivariada, la matriz de covarianza Σ contiene información sobre las varianzas y
+          covarianzas de las variables, y determina la forma y orientación de las curvas de nivel de la distribución.
+          Las curvas de nivel son elípticas en dos dimensiones y elipsoidales en dimensiones superiores, no cuadradas
+          como lo dice la opción b). <br> La opción a) es incorrecta porque una correlación de cero implica independencia
+          entre las variables, adicional a ello, bajo normalidad multivariada se tiene este supuesto. <br> La opción d) es
+          incorrecta porque la media multivariada es un vector de dimensión p×1, no una matriz cuadrada.
+        </p>
+
+
+
+      </div>
+
+    </section>
+
+
+
+    <!-- =========================================
+       EJERCICIO 3
+  ========================================== -->
+
+    <section class="ejercicio" id="ejercicio3">
+
+      <span class="numero">
+        Ejercicio 3
+      </span>
+
+
+
+
+      <div class="contexto">
+
+        <h3>
+          Para los ejercicios 3, 4 y 5 tenga en cuenta el siguiente contexto:
+        </h3>
+
+
+        <p>
+          Un grupo de investigadores en salud pública
+          analiza tres factores asociados al riesgo
+          cardiovascular. Se registra información de
+          6 individuos.
+        </p>
+
+
+        <div class="variables">
+
+          <div class="variable">
+
+            <strong>
+              Presión
+            </strong>
+
+            Presión arterial sistólica (mmHg)
+
+          </div>
+
+
+          <div class="variable">
+
+            <strong>
+              Colesterol
+            </strong>
+
+            Colesterol total (mg/dL)
+
+          </div>
+
+
+          <div class="variable">
+
+            <strong>
+              IMC
+            </strong>
+
+            Índice de masa corporal
+
+          </div>
+
+        </div>
+
+
+
+        <div class="tabla-contenedor">
+
+          <table>
+
+            <thead>
+
+              <tr>
+
+                <th>Individuo</th>
+
+                <th>Presión</th>
+
+                <th>Colesterol</th>
+
+                <th>IMC</th>
+
+              </tr>
+
+            </thead>
+
+
+            <tbody>
+
+              <tr>
+
+                <td>1</td>
+
+                <td>120</td>
+
+                <td>190</td>
+
+                <td>22</td>
+
+              </tr>
+
+
+              <tr>
+
+                <td>2</td>
+
+                <td>130</td>
+
+                <td>210</td>
+
+                <td>25</td>
+
+              </tr>
+
+
+              <tr>
+
+                <td>3</td>
+
+                <td>125</td>
+
+                <td>200</td>
+
+                <td>24</td>
+
+              </tr>
+
+
+              <tr>
+
+                <td>4</td>
+
+                <td>140</td>
+
+                <td>230</td>
+
+                <td>28</td>
+
+              </tr>
+
+
+              <tr>
+
+                <td>5</td>
+
+                <td>135</td>
+
+                <td>220</td>
+
+                <td>27</td>
+
+              </tr>
+
+
+              <tr>
+
+                <td>6</td>
+
+                <td>118</td>
+
+                <td>185</td>
+
+                <td>21</td>
+
+              </tr>
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+      </div>
+
+
+
+      <p class="instruccion">
+        La dimensión de la matriz de datos \(X\) es:
+      </p>
+
+
+
+      <div class="opciones opcion-multiple" data-answer="c">
+
+
+        <label class="opcion">
+
+          <input type="radio" name="e3" value="a">
+
+          <span class="opcion-contenido">
+
+            <span class="letra">
+              a
+            </span>
+
+            <span>
+              \(6\times4\)
+            </span>
+
+          </span>
+
+        </label>
+
+
+
+        <label class="opcion">
+
+          <input type="radio" name="e3" value="b">
+
+          <span class="opcion-contenido">
+
+            <span class="letra">
+              b
+            </span>
+
+            <span>
+              \(3\times6\)
+            </span>
+
+          </span>
+
+        </label>
+
+
+
+        <label class="opcion">
+
+          <input type="radio" name="e3" value="c">
+
+          <span class="opcion-contenido">
+
+            <span class="letra">
+              c
+            </span>
+
+            <span>
+              \(6\times3\)
+            </span>
+
+          </span>
+
+        </label>
+
+
+
+        <label class="opcion">
+
+          <input type="radio" name="e3" value="d">
+
+          <span class="opcion-contenido">
+
+            <span class="letra">
+              d
+            </span>
+
+            <span>
+              \(7\times4\)
+            </span>
+
+          </span>
+
+        </label>
+
+      </div>
+
+
+
+      <div class="acciones">
+
+        <button class="btn btn-principal verificar-multiple">
+          Verificar ejercicio
+        </button>
+
+
+        <button class="btn btn-siguiente">
+          Siguiente ejercicio →
+        </button>
+
+      </div>
+
+
+      <div class="resultado" aria-live="polite"></div>
+
+
+
+      <div class="realimentacion">
+
+        <h3>
+          Realimentación
+        </h3>
+
+
+        <p>
+          <strong>
+            Respuesta correcta: c)
+          </strong>
+        </p>
+
+
+        <p>
+          Para hallar la dimensión de una matriz de datos se tiene en cuenta n, tamaño de muestra o cantidad de
+          individuos evaluados y p, número de variables evaluadas; para este caso se tienen 6 individuos y 3 variables,
+          por lo cual la dimensión estaría dada por nxp=6x3.
+        </p>
+
+
+
+
+      </div>
+
+    </section>
+
+
+
+    <!-- =========================================
+       EJERCICIO 4
+  ========================================== -->
+
+    <section class="ejercicio" id="ejercicio4">
+
+      <span class="numero">
+        Ejercicio 4
+      </span>
+
+
+
+
+
+      <div class="contexto">
+
+        <h3>
+          Datos del ejercicio
+        </h3>
+
+
+        <p>
+          Continúe utilizando los datos de los
+          seis individuos del ejercicio anterior.
+        </p>
+
+
+
+        <div class="tabla-contenedor">
+
+          <table>
+
+            <thead>
+
+              <tr>
+
+                <th>Individuo</th>
+
+                <th>Presión</th>
+
+                <th>Colesterol</th>
+
+                <th>IMC</th>
+
+              </tr>
+
+            </thead>
+
+
+            <tbody>
+
+              <tr>
+                <td>1</td>
+                <td>120</td>
+                <td>190</td>
+                <td>22</td>
+              </tr>
+
+              <tr>
+                <td>2</td>
+                <td>130</td>
+                <td>210</td>
+                <td>25</td>
+              </tr>
+
+              <tr>
+                <td>3</td>
+                <td>125</td>
+                <td>200</td>
+                <td>24</td>
+              </tr>
+
+              <tr>
+                <td>4</td>
+                <td>140</td>
+                <td>230</td>
+                <td>28</td>
+              </tr>
+
+              <tr>
+                <td>5</td>
+                <td>135</td>
+                <td>220</td>
+                <td>27</td>
+              </tr>
+
+              <tr>
+                <td>6</td>
+                <td>118</td>
+                <td>185</td>
+                <td>21</td>
+              </tr>
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+      </div>
+
+
+
+      <p class="instruccion">
+        En el cálculo del vector de medias \(\bar{x}\)
+        y de la matriz de covarianzas \(S\), con los datos de los factores asociados al riesgo cardiovascular, se
+        relacionan las siguientes afirmaciones. Seleccione la afirmación incorrecta.</strong>
+      </p>
+
+
+
+      <div class="opciones opcion-multiple" data-answer="d">
+
+
+        <label class="opcion">
+
+          <input type="radio" name="e4" value="a">
+
+          <span class="opcion-contenido">
+
+            <span class="letra">
+              a
+            </span>
+
+            <span>
+
+              El vector de medias está dado por X ̅=〈128,205.83,24.5.
+            </span>
+
+          </span>
+
+        </label>
+
+
+
+        <label class="opcion">
+
+          <input type="radio" name="e4" value="b">
+
+          <span class="opcion-contenido">
+
+            <span class="letra">
+              b
+            </span>
+
+            <span>
+              La matriz de covarianzas S es simétrica de tamaño 3x3
+            </span>
+
+          </span>
+
+        </label>
+
+
+
+        <label class="opcion">
+
+          <input type="radio" name="e4" value="c">
+
+          <span class="opcion-contenido">
+
+            <span class="letra">
+              c
+            </span>
+
+            <span>
+              La correlación encontrada entre las variables Presión y Colesterol fue de 0.9998
+            </span>
+
+          </span>
+
+        </label>
+
+
+
+        <label class="opcion">
+
+          <input type="radio" name="e4" value="d">
+
+          <span class="opcion-contenido">
+
+            <span class="letra">
+              d
+            </span>
+
+            <span>
+              El valor de la varianza entre las variables Presión y Colesterol fue de 150.
+            </span>
+
+          </span>
+
+        </label>
+
+      </div>
+
+
+
+      <div class="acciones">
+
+        <button class="btn btn-principal verificar-multiple">
+          Verificar ejercicio
+        </button>
+
+
+        <button class="btn btn-siguiente">
+          Siguiente ejercicio →
+        </button>
+
+      </div>
+
+
+      <div class="resultado" aria-live="polite"></div>
+
+
+
+      <div class="realimentacion">
+
+        <h3>
+          Realimentación
+        </h3>
+
+
+        <p>
+
+          <strong>
+            Respuesta correcta: d)
+          </strong>
+
+        </p>
+
+
+        <p>
+          Para este ejercicio es necesario hallar vector de medias y la matriz de covarianzas:
+          <br>
+          - Vector de medias: \[
+          \quad
+          \bar{X}
+          =
+          \frac{1}{6}\mathbf{1}'X
+          =
+          \left\langle \bar{x}_1,\bar{x}_2,\bar{x}_2 \right\rangle
+          =
+          \left\langle 128,\;205.83,\;24.5 \right\rangle
+          \]
+          <br>
+
+          - Matriz de covarianzas:
+          \[
+       \quad
+          S
+          =
+          \frac{1}{6}X'
+          \left(
+          I_6-\frac{1}{6}\mathbf{1}'\mathbf{1}
+          \right)
+          X
+          =
+          \begin{bmatrix}
+          74 & 150 & 23.4 \\
+          150 & 304.17 & 47.5 \\
+          23.4 & 47.5 & 7.5
+          \end{bmatrix}
+          \]
+          <br>
+          Con los resultados anteriores se evidencia que la opción a) es verdadera; con la matriz de covarianzas se
+          evidencia la veracidad de la opción b). <br> A partir de los datos de la matriz de covarianzas se halla la
+          correlacEsión específica entre las variables presión y colesterol:
+
+          \[
+          r_{pc}
+          =
+          \frac{s_{pc}}{\sqrt{s_p s_c}}
+          =
+          \frac{150}{\sqrt{74 * 304.17}}
+          \approx 0.9998
+          \]
+
+          Siendo a), b) y c) verdaderas se confirma que, para este caso, la opciónincorrecta es la d) en la cual se
+          menciona un valor de varianza entre dos variables, término incorrecto, ya que se debiera mencionar como
+          covarianza.
+
+        </p>
+
+
+      </div>
+
+    </section>
+
+
+
+    <!-- =========================================
+       EJERCICIO 5
+  ========================================== -->
+
+    <section class="ejercicio" id="ejercicio5">
+
+      <span class="numero">
+        Ejercicio 5
+      </span>
+
+
+      <p>
+        Sea (X=(X_1,X_2)') un vector aleatorio con distribución normal multivariada X~N(μ,Σ), donde
+      </p>
+
+
+
+      <div class="formula">
+
+
+
+        \[
+        \mu
+        =
+        \begin{pmatrix}
+        0\\
+        0
+        \end{pmatrix}
+        \]
+
+        \[
+        \Sigma
+        =
+        \begin{pmatrix}
+        1 & 0.8\\
+        0.8 & 1
+        \end{pmatrix}
+        \]
+
+      </div>
+
+
+
+      <p class="instruccion">
+        Para cada una de las siguientes afirmaciones,
+        seleccione <strong>V</strong> si es verdadera
+        o <strong>F</strong> si es falsa.
+      </p>
+
+
+
+      <div class="vf-item" data-answer="F">
+
+        <p class="vf-enunciado">
+          a) Las variables son independientes.
+        </p>
+
+        <div class="opciones-vf">
+
+          <label class="opcion-vf">
+
+            <input type="radio" name="e5a" value="V">
+
+            <span>
+              V · Verdadera
+            </span>
+
+          </label>
+
+
+          <label class="opcion-vf">
+
+            <input type="radio" name="e5a" value="F">
+
+            <span>
+              F · Falsa
+            </span>
+
+          </label>
+
+        </div>
+
+      </div>
+
+
+
+      <div class="vf-item" data-answer="F">
+
+        <p class="vf-enunciado">
+          b) La forma de las curvas de nivel corresponde
+          a círculos concéntricos.
+        </p>
+
+        <div class="opciones-vf">
+
+          <label class="opcion-vf">
+
+            <input type="radio" name="e5b" value="V">
+
+            <span>
+              V · Verdadera
+            </span>
+
+          </label>
+
+
+          <label class="opcion-vf">
+
+            <input type="radio" name="e5b" value="F">
+
+            <span>
+              F · Falsa
+            </span>
+
+          </label>
+
+        </div>
+
+      </div>
+
+
+
+      <div class="vf-item" data-answer="F">
+
+        <p class="vf-enunciado">
+          c) La correlación entre las variables es cero.
+        </p>
+
+        <div class="opciones-vf">
+
+          <label class="opcion-vf">
+
+            <input type="radio" name="e5c" value="V">
+
+            <span>
+              V · Verdadera
+            </span>
+
+          </label>
+
+
+          <label class="opcion-vf">
+
+            <input type="radio" name="e5c" value="F">
+
+            <span>
+              F · Falsa
+            </span>
+
+          </label>
+
+        </div>
+
+      </div>
+
+
+
+      <div class="vf-item" data-answer="V">
+
+        <p class="vf-enunciado">
+
+          d) El vector Y=[AX+b] con A una matriz de tamaño (4x2) y b un vector de tamaño (4x1), tiene distribución
+          normal bivariante con vector de medias b y matriz de covarianzas AΣA'.
+
+        </p>
+
+        <div class="opciones-vf">
+
+          <label class="opcion-vf">
+
+            <input type="radio" name="e5d" value="V">
+
+            <span>
+              V · Verdadera
+            </span>
+
+          </label>
+
+
+          <label class="opcion-vf">
+
+            <input type="radio" name="e5d" value="F">
+
+            <span>
+              F · Falsa
+            </span>
+
+          </label>
+
+        </div>
+
+      </div>
+
+
+
+      <div class="acciones">
+
+        <button class="btn btn-principal verificar-vf">
+          Verificar ejercicio
+        </button>
+
+
+        <button class="btn btn-siguiente">
+          Ver resultado final →
+        </button>
+
+      </div>
+
+
+      <div class="resultado" aria-live="polite"></div>
+
+
+
+      <div class="realimentacion">
+
+        <h3>
+          Realimentación
+        </h3>
+
+
+        <div class="feedback-item">
+
+          <strong>
+            a) Falsa.
+          </strong>
+
+          En una distribución normal multivariada, dos variables son independientes si y solo si su covarianza es cero.
+          Para este caso, como la covarianza entre las dos variables es 0.8, no es correcta la afirmación.
+
+        </div>
+
+
+        <div class="feedback-item">
+
+          <strong>
+            b) Falsa.
+          </strong>
+
+          Las curvas de nivel de una distribución normal bivariada con covarianzas diferentes de cero son elipses, por
+          ello, para este caso la afirmación es Falsa.
+
+        </div>
+
+
+        <div class="feedback-item">
+
+          <strong>
+            c) Falsa.
+          </strong>
+
+          Con valores de covarianza diferentes de cero se tienen valores de correlación, de igual manera, diferentes de
+          cero.
+
+        </div>
+
+
+        <div class="feedback-item">
+
+          <strong>
+            d) Verdadera.
+          </strong>
+          Una propiedad de la distribución normal multivariada de la forma Y=AX+b establece que cualquier transformación
+          lineal de un vector normal también sigue una distribución normal tal que
+          \[
+          Y
+          \sim
+          N_q
+          \left(
+          A\mu+b,
+          A\Sigma A^T
+          \right)
+          \]
+          Para este caso, siendo la media un vector de ceros, se confirma la afirmación.
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+
+    <!-- =========================================
+       RESULTADO FINAL
+  ========================================== -->
+
+    <section class="resultado-final" id="resultadoFinal">
+
+
+      <div class="icono-resultado" id="iconoResultado">
+        ✓
+      </div>
+
+
+      <h2>
+        Resultado final
+      </h2>
+
+
+      <p>
+        Ha finalizado los ejercicios de repaso.
+      </p>
+
+
+      <div class="puntaje-final" id="puntajeFinal">
+        0 / 12
+      </div>
+
+
+      <div class="porcentaje-final" id="porcentajeFinal">
+        0% de respuestas correctas
+      </div>
+
+
+
+      <div class="resumen-final">
+
+
+        <div class="resumen-dato">
+
+          <strong id="resumenCorrectas">
+            0
+          </strong>
+
+          Correctas
+
+        </div>
+
+
+        <div class="resumen-dato">
+
+          <strong id="resumenIncorrectas">
+            0
+          </strong>
+
+          Incorrectas
+
+        </div>
+
+
+        <div class="resumen-dato">
+
+          <strong id="resumenPorcentaje">
+            0%
+          </strong>
+
+          Desempeño
+
+        </div>
+
+
+      </div>
+
+
+
+      <div class="mensaje-final" id="mensajeFinal"></div>
+
+
+
+      <button class="btn btn-principal" id="reiniciarTodo">
+        Intentar nuevamente
+      </button>
+
+
+    </section>
+
+
   </main>
 
+
+
   <script>
-    const steps = Array.from(document.querySelectorAll(".step"));
-    const progressBar = document.getElementById("progressBar");
-    const progressCount = document.getElementById("progressCount");
-    const finalCard = document.getElementById("finalCard");
-    let currentStep = 0;
 
-    function updateMath() {
-      if (window.MathJax && window.MathJax.typesetPromise) {
-        window.MathJax.typesetPromise();
-      }
-    }
 
-    function showStep(index) {
-      currentStep = index;
-      steps.forEach((step, i) => {
-        step.classList.toggle("is-active", i === index);
-      });
-      finalCard.classList.remove("is-active");
-      progressCount.textContent = `Ejercicio ${index + 1} de 4`;
-      progressBar.style.width = `${((index + 1) / 4) * 100}%`;
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      updateMath();
-    }
+    /* =========================================
+       CONFIGURACIÓN
+    ========================================== */
 
-    function showFeedback(element, type, html) {
-      element.className = `feedback is-visible ${type}`;
-      element.innerHTML = html;
-      updateMath();
-    }
+    const TOTAL_RESPUESTAS = 12;
 
-    function selectedRadioValue(name) {
-      const selected = document.querySelector(`input[name="${name}"]:checked`);
-      return selected ? selected.value : null;
-    }
+    const TOTAL_EJERCICIOS = 5;
 
-    function hasText(id, minLength = 3) {
-      return document.getElementById(id).value.trim().length >= minLength;
-    }
 
-    document.getElementById("check1").addEventListener("click", () => {
-      const correct = ["F", "F", "V", "F", "V"];
-      const selected = correct.map((_, index) => selectedRadioValue(`tf-${index}`));
-      const feedback = document.getElementById("feedback1");
-      const hasAllAnswers = selected.every(Boolean);
-
-      if (!hasAllAnswers) {
-        showFeedback(
-          feedback,
-          "error",
-          "<strong>Revise la actividad:</strong> debe marcar verdadero o falso en todos los literales."
-        );
-        return;
-      }
-
-      const isCorrect = selected.every((answer, index) => answer === correct[index]);
-
-      if (isCorrect) {
-        showFeedback(
-          feedback,
-          "success",
-          "<strong>Respuesta correcta.</strong><br>Respuestas: a) F &nbsp;&nbsp; b) F &nbsp;&nbsp; c) V &nbsp;&nbsp; d) F &nbsp;&nbsp; e) V."
-        );
-        document.getElementById("next1").disabled = false;
-      } else {
-        showFeedback(
-          feedback,
-          "error",
-          "<strong>Respuesta incorrecta.</strong><br>Respuestas esperadas: a) F &nbsp;&nbsp; b) F &nbsp;&nbsp; c) V &nbsp;&nbsp; d) F &nbsp;&nbsp; e) V."
-        );
-        document.getElementById("next1").disabled = false;
-      }
-    });
-
-    document.getElementById("next1").addEventListener("click", () => showStep(1));
-
-    document.getElementById("prev2").addEventListener("click", () => showStep(0));
-    document.getElementById("check2").addEventListener("click", () => {
-      const answer = selectedRadioValue("mc");
-      const feedback = document.getElementById("feedback2");
-
-      if (answer === null) {
-        showFeedback(feedback, "error", "<strong>Seleccione una opción.</strong>");
-        return;
-      }
-
-      if (Number(answer) === 2) {
-        showFeedback(
-          feedback,
-          "success",
-          "<strong>Respuesta correcta: C.</strong><br>La matriz de covarianza determina la forma y orientación de la distribución."
-        );
-        document.getElementById("next2").disabled = false;
-      } else {
-        showFeedback(
-          feedback,
-          "error",
-          "<strong>Respuesta incorrecta.</strong><br>Respuesta correcta: C. La matriz de covarianza determina la forma y orientación de la distribución."
-        );
-        document.getElementById("next2").disabled = false;
-      }
-    });
-    document.getElementById("next2").addEventListener("click", () => showStep(2));
-
-    document.getElementById("prev3").addEventListener("click", () => showStep(1));
-    document.getElementById("check3").addEventListener("click", () => {
-      const feedback = document.getElementById("feedback3");
-
-      if (!hasText("open3a", 8) || !hasText("open3b", 8)) {
-        showFeedback(
-          feedback,
-          "error",
-          "<strong>Complete las respuestas:</strong> debe responder los literales a) y b) para avanzar."
-        );
-        return;
-      }
-
-      showFeedback(
-        feedback,
-        "neutral",
-        `
-        <strong>Respuesta guardada.</strong>
-        <div class="math-block">
-          \\[
-          X =
-          \\begin{pmatrix}
-          120 & 190 & 22 \\\\
-          130 & 210 & 25 \\\\
-          125 & 200 & 24 \\\\
-          140 & 230 & 28 \\\\
-          135 & 220 & 27 \\\\
-          118 & 185 & 21
-          \\end{pmatrix},
-          \\quad
-          \\dim(X)=6\\times 3
-          \\]
-        </div>
-        <div class="math-block">
-          \\[
-          \\overline{X} =
-          \\begin{pmatrix}
-          128 \\\\
-          205.83 \\\\
-          24.5
-          \\end{pmatrix}
-          \\]
-        </div>
-        <div class="math-block">
-          \\[
-          S =
-          \\begin{pmatrix}
-          74 & 150 & 23.4 \\\\
-          150 & 304.17 & 47.5 \\\\
-          23.4 & 47.5 & 7.5
-          \\end{pmatrix}
-          \\]
-        </div>
-        <p>
-          Interpretación: los valores positivos fuera de la diagonal indican asociación positiva entre las variables registradas; la diagonal contiene las varianzas de Presión, Colesterol e IMC.
-        </p>
-        `
+    const ejercicios =
+      document.querySelectorAll(
+        ".ejercicio"
       );
-      document.getElementById("next3").disabled = false;
-    });
-    document.getElementById("next3").addEventListener("click", () => showStep(3));
 
-    document.getElementById("prev4").addEventListener("click", () => showStep(2));
-    document.getElementById("check4").addEventListener("click", () => {
-      const feedback = document.getElementById("feedback4");
 
-      if (!hasText("open4a", 8) || !hasText("open4b", 8) || !hasText("open4c", 8)) {
-        showFeedback(
-          feedback,
-          "error",
-          "<strong>Complete las respuestas:</strong> debe responder los literales a), b) y c) para finalizar."
+    let ejercicioActual = 0;
+
+
+
+    /* =========================================
+       VERIFICAR V/F
+    ========================================== */
+
+    document
+      .querySelectorAll(
+        ".verificar-vf"
+      )
+      .forEach(boton => {
+
+
+        boton.addEventListener(
+          "click",
+          () => {
+
+
+            const ejercicio =
+              boton.closest(
+                ".ejercicio"
+              );
+
+
+            const items =
+              ejercicio.querySelectorAll(
+                ".vf-item"
+              );
+
+
+            const resultado =
+              ejercicio.querySelector(
+                ".resultado"
+              );
+
+
+            const feedback =
+              ejercicio.querySelector(
+                ".realimentacion"
+              );
+
+
+            const btnSiguiente =
+              ejercicio.querySelector(
+                ".btn-siguiente"
+              );
+
+
+            let correctas = 0;
+
+            let respondidas = 0;
+
+
+
+            items.forEach(item => {
+
+
+              item.classList.remove(
+                "correcto",
+                "incorrecto"
+              );
+
+
+              const respuestaCorrecta =
+                item.dataset.answer;
+
+
+              const seleccionada =
+                item.querySelector(
+                  'input[type="radio"]:checked'
+                );
+
+
+              if (!seleccionada) {
+
+                return;
+
+              }
+
+
+              respondidas++;
+
+
+
+              if (
+                seleccionada.value ===
+                respuestaCorrecta
+              ) {
+
+
+                item.classList.add(
+                  "correcto"
+                );
+
+
+                item.dataset.estado =
+                  "correcto";
+
+
+                correctas++;
+
+
+              } else {
+
+
+                item.classList.add(
+                  "incorrecto"
+                );
+
+
+                item.dataset.estado =
+                  "incorrecto";
+
+
+              }
+
+
+            });
+
+
+
+            if (
+              respondidas <
+              items.length
+            ) {
+
+
+              resultado.className =
+                "resultado visible pendiente";
+
+
+              resultado.textContent =
+                `Debe responder todas las afirmaciones antes de verificar. Ha respondido ${respondidas} de ${items.length}.`;
+
+
+              return;
+
+            }
+
+
+
+            if (
+              correctas ===
+              items.length
+            ) {
+
+
+              resultado.className =
+                "resultado visible bien";
+
+
+              resultado.textContent =
+                `¡Excelente! Obtuvo ${correctas} de ${items.length} respuestas correctas.`;
+
+
+            } else {
+
+
+              resultado.className =
+                "resultado visible mal";
+
+
+              resultado.textContent =
+                `Obtuvo ${correctas} de ${items.length} respuestas correctas. Revise la realimentación antes de continuar.`;
+
+
+            }
+
+
+
+            feedback.classList.add(
+              "visible"
+            );
+
+
+
+            btnSiguiente.classList.add(
+              "visible"
+            );
+
+
+
+            ejercicio
+              .querySelectorAll(
+                'input[type="radio"]'
+              )
+              .forEach(input => {
+
+
+                input.disabled = true;
+
+
+              });
+
+
+
+            boton.disabled = true;
+
+            boton.style.opacity = ".5";
+
+            boton.style.cursor =
+              "default";
+
+
+
+            actualizarPuntaje();
+
+
+          }
+
         );
-        return;
+
+
+      });
+
+
+
+    /* =========================================
+       VERIFICAR OPCIÓN MÚLTIPLE
+    ========================================== */
+
+    document
+      .querySelectorAll(
+        ".verificar-multiple"
+      )
+      .forEach(boton => {
+
+
+        boton.addEventListener(
+          "click",
+          () => {
+
+
+            const ejercicio =
+              boton.closest(
+                ".ejercicio"
+              );
+
+
+            const grupo =
+              ejercicio.querySelector(
+                ".opcion-multiple"
+              );
+
+
+            const correcta =
+              grupo.dataset.answer;
+
+
+            const seleccionada =
+              grupo.querySelector(
+                'input[type="radio"]:checked'
+              );
+
+
+            const opciones =
+              grupo.querySelectorAll(
+                ".opcion"
+              );
+
+
+            const resultado =
+              ejercicio.querySelector(
+                ".resultado"
+              );
+
+
+            const feedback =
+              ejercicio.querySelector(
+                ".realimentacion"
+              );
+
+
+            const btnSiguiente =
+              ejercicio.querySelector(
+                ".btn-siguiente"
+              );
+
+
+
+            if (!seleccionada) {
+
+
+              resultado.className =
+                "resultado visible pendiente";
+
+
+              resultado.textContent =
+                "Seleccione una respuesta antes de verificar.";
+
+
+              return;
+
+            }
+
+
+
+            opciones.forEach(
+              opcion => {
+
+
+                opcion.classList.remove(
+                  "correcta",
+                  "incorrecta"
+                );
+
+
+              }
+            );
+
+
+
+            const opcionSeleccionada =
+              seleccionada.closest(
+                ".opcion"
+              );
+
+
+
+            if (
+              seleccionada.value ===
+              correcta
+            ) {
+
+
+              opcionSeleccionada
+                .classList
+                .add(
+                  "correcta"
+                );
+
+
+              grupo.dataset.estado =
+                "correcto";
+
+
+              resultado.className =
+                "resultado visible bien";
+
+
+              resultado.textContent =
+                "¡Correcto! La respuesta seleccionada es adecuada.";
+
+
+            } else {
+
+
+              opcionSeleccionada
+                .classList
+                .add(
+                  "incorrecta"
+                );
+
+
+              grupo.dataset.estado =
+                "incorrecto";
+
+
+              resultado.className =
+                "resultado visible mal";
+
+
+              resultado.textContent =
+                "La respuesta seleccionada no es correcta. Revise la realimentación antes de continuar.";
+
+
+            }
+
+
+
+            feedback.classList.add(
+              "visible"
+            );
+
+
+
+            btnSiguiente.classList.add(
+              "visible"
+            );
+
+
+
+            ejercicio
+              .querySelectorAll(
+                'input[type="radio"]'
+              )
+              .forEach(input => {
+
+
+                input.disabled = true;
+
+
+              });
+
+
+
+            boton.disabled = true;
+
+            boton.style.opacity = ".5";
+
+            boton.style.cursor =
+              "default";
+
+
+
+            actualizarPuntaje();
+
+
+          }
+
+        );
+
+
+      });
+
+
+
+    /* =========================================
+       SIGUIENTE EJERCICIO
+    ========================================== */
+
+    document
+      .querySelectorAll(
+        ".btn-siguiente"
+      )
+      .forEach(boton => {
+
+
+        boton.addEventListener(
+          "click",
+          () => {
+
+
+            const actual =
+              ejercicios[
+              ejercicioActual
+              ];
+
+
+
+            if (
+              ejercicioActual ===
+              ejercicios.length - 1
+            ) {
+
+
+              actual.classList.add(
+                "saliendo"
+              );
+
+
+              setTimeout(
+                () => {
+
+
+                  actual.classList.remove(
+                    "activo",
+                    "saliendo"
+                  );
+
+
+                  mostrarResultadoFinal();
+
+
+                },
+                400
+              );
+
+
+              return;
+
+            }
+
+
+
+            actual.classList.add(
+              "saliendo"
+            );
+
+
+
+            setTimeout(
+              () => {
+
+
+                actual.classList.remove(
+                  "activo",
+                  "saliendo"
+                );
+
+
+
+                ejercicioActual++;
+
+
+
+                const siguiente =
+                  ejercicios[
+                  ejercicioActual
+                  ];
+
+
+
+                siguiente.classList.add(
+                  "activo"
+                );
+
+
+
+                actualizarIndicadorEjercicio();
+
+
+
+                if (
+                  window.MathJax &&
+                  MathJax.typesetPromise
+                ) {
+
+
+                  MathJax.typesetPromise(
+                    [siguiente]
+                  );
+
+
+                }
+
+
+
+                window.scrollTo({
+
+                  top:
+                    siguiente.offsetTop - 25,
+
+                  behavior:
+                    "smooth"
+
+                });
+
+
+              },
+              400
+            );
+
+
+          }
+
+        );
+
+
+      });
+
+
+
+    /* =========================================
+       INDICADOR
+    ========================================== */
+
+    function actualizarIndicadorEjercicio() {
+
+
+      document
+        .getElementById(
+          "textoEjercicio"
+        )
+        .textContent =
+        `Ejercicio ${ejercicioActual + 1} de ${TOTAL_EJERCICIOS}`;
+
+
+    }
+
+
+
+    /* =========================================
+       CALCULAR PUNTAJE
+    ========================================== */
+
+    function calcularPuntaje() {
+
+
+      let correctas = 0;
+
+
+
+      document
+        .querySelectorAll(
+          ".vf-item"
+        )
+        .forEach(item => {
+
+
+          if (
+            item.dataset.estado ===
+            "correcto"
+          ) {
+
+
+            correctas++;
+
+
+          }
+
+
+        });
+
+
+
+      document
+        .querySelectorAll(
+          ".opcion-multiple"
+        )
+        .forEach(grupo => {
+
+
+          if (
+            grupo.dataset.estado ===
+            "correcto"
+          ) {
+
+
+            correctas++;
+
+
+          }
+
+
+        });
+
+
+
+      return correctas;
+
+
+    }
+
+
+
+    /* =========================================
+       ACTUALIZAR PUNTAJE
+    ========================================== */
+
+    function actualizarPuntaje() {
+
+
+      const correctas =
+        calcularPuntaje();
+
+
+
+      document
+        .getElementById(
+          "puntajeGeneral"
+        )
+        .textContent =
+        `${correctas} / ${TOTAL_RESPUESTAS}`;
+
+
+
+      const ejerciciosCompletados =
+        document.querySelectorAll(
+          ".verificar-vf:disabled, .verificar-multiple:disabled"
+        ).length;
+
+
+
+      const porcentajeAvance =
+        (
+          ejerciciosCompletados /
+          TOTAL_EJERCICIOS
+        ) * 100;
+
+
+
+      document
+        .getElementById(
+          "barraProgreso"
+        )
+        .style.width =
+        porcentajeAvance + "%";
+
+
+    }
+
+
+
+    /* =========================================
+       RESULTADO FINAL
+    ========================================== */
+
+    function mostrarResultadoFinal() {
+
+
+      const resultadoFinal =
+        document.getElementById(
+          "resultadoFinal"
+        );
+
+
+      const correctas =
+        calcularPuntaje();
+
+
+      const incorrectas =
+        TOTAL_RESPUESTAS -
+        correctas;
+
+
+      const porcentaje =
+        Math.round(
+          (
+            correctas /
+            TOTAL_RESPUESTAS
+          ) * 100
+        );
+
+
+
+      document
+        .getElementById(
+          "textoEjercicio"
+        )
+        .textContent =
+        "Actividad finalizada";
+
+
+
+      document
+        .getElementById(
+          "barraProgreso"
+        )
+        .style.width =
+        "100%";
+
+
+
+      resultadoFinal.classList.add(
+        "visible"
+      );
+
+
+
+      document
+        .getElementById(
+          "puntajeFinal"
+        )
+        .textContent =
+        `${correctas} / ${TOTAL_RESPUESTAS}`;
+
+
+
+      document
+        .getElementById(
+          "porcentajeFinal"
+        )
+        .textContent =
+        `${porcentaje}% de respuestas correctas`;
+
+
+
+      document
+        .getElementById(
+          "resumenCorrectas"
+        )
+        .textContent =
+        correctas;
+
+
+
+      document
+        .getElementById(
+          "resumenIncorrectas"
+        )
+        .textContent =
+        incorrectas;
+
+
+
+      document
+        .getElementById(
+          "resumenPorcentaje"
+        )
+        .textContent =
+        porcentaje + "%";
+
+
+
+      const mensaje =
+        document.getElementById(
+          "mensajeFinal"
+        );
+
+
+      const icono =
+        document.getElementById(
+          "iconoResultado"
+        );
+
+
+
+      if (
+        porcentaje >= 90
+      ) {
+
+
+        icono.textContent =
+          "✓";
+
+
+        mensaje.innerHTML = `
+
+        <strong>
+          ¡Excelente desempeño!
+        </strong>
+
+        <br>
+
+        Demuestra un dominio sólido de los conceptos
+        trabajados en los ejercicios de repaso.
+
+      `;
+
+
       }
 
-      showFeedback(
-        feedback,
-        "neutral",
-        `
-        <strong>Respuesta guardada.</strong>
-        <ul>
-          <li>Para una distribución normal multivariada, la independencia entre \(X_1\) y \(X_2\) se analiza a partir de la matriz de covarianzas o del coeficiente de correlación \(\rho\).</li>
-          <li>Las curvas de nivel de una distribución normal multivariada bivariante tienen forma elíptica.</li>
-          <li>Si \(\rho=0\), en el caso normal bivariado las variables son independientes y las curvas de nivel quedan alineadas con los ejes principales.</li>
-        </ul>
-        `
+
+      else if (
+        porcentaje >= 70
+      ) {
+
+
+        icono.textContent =
+          "✓";
+
+
+        mensaje.innerHTML = `
+
+        <strong>
+          ¡Buen trabajo!
+        </strong>
+
+        <br>
+
+        Ha comprendido la mayoría de los conceptos.
+        Revise las realimentaciones para fortalecer
+        los temas en los que presentó dificultad.
+
+      `;
+
+
+      }
+
+
+      else if (
+        porcentaje >= 50
+      ) {
+
+
+        icono.textContent =
+          "!";
+
+
+        mensaje.innerHTML = `
+
+        <strong>
+          Puede mejorar.
+        </strong>
+
+        <br>
+
+        Revise nuevamente los conceptos de media
+        multivariada, covarianza, correlación y
+        distribución normal multivariada.
+
+      `;
+
+
+      }
+
+
+      else {
+
+
+        icono.textContent =
+          "!";
+
+
+        mensaje.innerHTML = `
+
+        <strong>
+          Es recomendable realizar un nuevo repaso.
+        </strong>
+
+        <br>
+
+        Consulte nuevamente el contenido y las
+        realimentaciones antes de realizar otro intento.
+
+      `;
+
+
+      }
+
+
+
+      window.scrollTo({
+
+        top:
+          resultadoFinal.offsetTop - 30,
+
+        behavior:
+          "smooth"
+
+      });
+
+
+    }
+
+
+
+    /* =========================================
+       REINICIAR
+    ========================================== */
+
+    document
+      .getElementById(
+        "reiniciarTodo"
+      )
+      .addEventListener(
+        "click",
+        () => {
+
+
+
+          ejercicioActual = 0;
+
+
+
+          document
+            .querySelectorAll(
+              'input[type="radio"]'
+            )
+            .forEach(input => {
+
+
+              input.checked = false;
+
+              input.disabled = false;
+
+
+            });
+
+
+
+          document
+            .querySelectorAll(
+              ".vf-item"
+            )
+            .forEach(item => {
+
+
+              item.classList.remove(
+                "correcto",
+                "incorrecto"
+              );
+
+
+              delete item.dataset.estado;
+
+
+            });
+
+
+
+          document
+            .querySelectorAll(
+              ".opcion"
+            )
+            .forEach(opcion => {
+
+
+              opcion.classList.remove(
+                "correcta",
+                "incorrecta"
+              );
+
+
+            });
+
+
+
+          document
+            .querySelectorAll(
+              ".opcion-multiple"
+            )
+            .forEach(grupo => {
+
+
+              delete grupo.dataset.estado;
+
+
+            });
+
+
+
+          document
+            .querySelectorAll(
+              ".resultado"
+            )
+            .forEach(resultado => {
+
+
+              resultado.className =
+                "resultado";
+
+
+              resultado.textContent =
+                "";
+
+
+            });
+
+
+
+          document
+            .querySelectorAll(
+              ".realimentacion"
+            )
+            .forEach(feedback => {
+
+
+              feedback.classList.remove(
+                "visible"
+              );
+
+
+            });
+
+
+
+          document
+            .querySelectorAll(
+              ".btn-siguiente"
+            )
+            .forEach(boton => {
+
+
+              boton.classList.remove(
+                "visible"
+              );
+
+
+            });
+
+
+
+          document
+            .querySelectorAll(
+              ".verificar-vf, .verificar-multiple"
+            )
+            .forEach(boton => {
+
+
+              boton.disabled = false;
+
+              boton.style.opacity = "1";
+
+              boton.style.cursor =
+                "pointer";
+
+
+            });
+
+
+
+          ejercicios.forEach(
+            ejercicio => {
+
+
+              ejercicio.classList.remove(
+                "activo",
+                "saliendo"
+              );
+
+
+            }
+          );
+
+
+
+          ejercicios[0]
+            .classList
+            .add(
+              "activo"
+            );
+
+
+
+          document
+            .getElementById(
+              "resultadoFinal"
+            )
+            .classList.remove(
+              "visible"
+            );
+
+
+
+          document
+            .getElementById(
+              "puntajeGeneral"
+            )
+            .textContent =
+            `0 / ${TOTAL_RESPUESTAS}`;
+
+
+
+          document
+            .getElementById(
+              "barraProgreso"
+            )
+            .style.width =
+            "0%";
+
+
+
+          actualizarIndicadorEjercicio();
+
+
+
+          window.scrollTo({
+
+            top:
+              ejercicios[0].offsetTop - 30,
+
+            behavior:
+              "smooth"
+
+          });
+
+
+
+        }
+
       );
-      document.getElementById("finish").disabled = false;
-    });
 
-    document.getElementById("finish").addEventListener("click", () => {
-      steps.forEach((step) => step.classList.remove("is-active"));
-      finalCard.classList.add("is-active");
-      progressCount.textContent = "Actividad completada";
-      progressBar.style.width = "100%";
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
 
-    document.getElementById("restart").addEventListener("click", () => {
-      document.querySelectorAll("input[type='radio']").forEach((input) => input.checked = false);
-      document.querySelectorAll("textarea").forEach((textarea) => textarea.value = "");
-      document.querySelectorAll(".feedback").forEach((feedback) => {
-        feedback.className = "feedback";
-        feedback.innerHTML = "";
-      });
-      ["next1", "next2", "next3", "finish"].forEach((id) => {
-        document.getElementById(id).disabled = true;
-      });
-      showStep(0);
-    });
-
-    updateMath();
   </script>
+
+
 </body>
+
 </html>
